@@ -91,6 +91,7 @@ fi
 
 %changelog
 * Fri Jan  7 2005 Tim Waugh <twaugh@redhat.com>
+- Fixed variable shadowing in egf-speedup patch.
 - Removed redundant (and incorrect) code in prline.
 
 * Fri Jan  7 2005 Tim Waugh <twaugh@redhat.com> 2.5.1-46
