@@ -1,7 +1,7 @@
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
-Release: 47
+Release: 48
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}a.tar.bz2
@@ -93,6 +93,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Wed Mar  2 2005 Tim Waugh <twaugh@redhat.com> 2.5.1-48
+- Rebuild for new GCC.
+
 * Fri Jan  7 2005 Tim Waugh <twaugh@redhat.com> 2.5.1-47
 - Run 'make check'.
 - Fixed -w handling for EGexecute.  Now 'make check' passes.
