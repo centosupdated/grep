@@ -89,6 +89,7 @@ fi
 
 %changelog
 * Fri Jan  7 2005 Tim Waugh <twaugh@redhat.com>
+- More -w tests from Jakub Jelinek.
 - Rebased on 2.5.1a.
 
 * Fri Dec 31 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-45
