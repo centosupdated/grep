@@ -1,20 +1,22 @@
 %define beta %nil
-%define rel 7.8
+%define rel 17
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
 %if "%{beta}" != ""
-Release: 3.%{beta}.%{rel}
+Release: 4.%{beta}.%{rel}
 %else
 Release: %{rel}
 %endif
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}%{beta}.tar.bz2
-Patch0: grep-2.5-i18n.patch
-Patch1: grep-2.5.1-oi.patch
-Patch2: grep-2.5.1-gofast.patch
-Patch3: grep-2.5.1-manpage.patch
+Patch0: grep-2.5.1-oi.patch
+Patch1: grep-2.5-i18n.patch
+Patch2: grep-2.5.1-manpage.patch
+# This patch isn't applied; it doesn't work (but shows where the problem is.)
+Patch3: grep-2.5.1-gofast.patch
+Patch4: grep-2.5.1-efgrep.patch
 Prefix: %{_prefix}
 Prereq: /sbin/install-info
 Buildroot: %{_tmppath}/%{name}-%{version}-root
@@ -32,10 +34,11 @@ utility for searching through text.
 
 %prep
 %setup -q -n %{name}-%{version}%{beta}
-%patch0 -p1 -b .i18n
-%patch1 -p1 -b .oi
-%patch2 -p1 -b .gofast
-%patch3 -p1 -b .manpage
+%patch0 -p1 -b .oi
+%patch1 -p1 -b .i18n
+%patch2 -p1 -b .manpage
+#%patch3 -p1 -b .gofast
+%patch4 -p1 -b .efgrep
 
 %build
 [ ! -e configure ] && ./autogen.sh
@@ -79,37 +82,58 @@ fi
 %{_mandir}/*/*
 
 %changelog
-* Mon Jan  5 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-7.8
-- Fixed -o -i properly in a way that avoids glibc bug #112869.
+* Thu Sep 18 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17
+- Use symlinks for egrep/fgrep, rather than shell script wrappers.
 
-* Wed Dec 10 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-7.7
-- Another multibyte efficiency bug-fix (bug #111800).
+* Fri Jun 27 2003 Tim Waugh <twaugh@redhat.com>
+- Fix debuginfo package.
 
-* Mon Dec  8 2003 Tim Waugh <twaugh@redhat.com>
-- Fixed -o -i properly (bug #111489).
+* Fri Jun 27 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-16.1
+- Rebuilt.
 
-* Sat Dec  6 2003 Tim Waugh <twaugh@redhat.com>
-- Another bug-fix for UTF-8 speed-up patch (bug #111614).
+* Fri Jun 27 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-16
+- Finally give up on making grep go fast. :-(
 
-* Fri Nov 21 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-7.6
-- Fixed man page (bug #106267).
-- Fixed another three multibyte efficiency bugs.
-- Fixed debuginfo package.
+* Thu Jun 26 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-15.1
+- Rebuilt.
 
-* Thu Jun 26 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-7.5
+* Thu Jun 26 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-15
 - Fixed grep -i bug introduced by cache.
 
-* Mon Jun 23 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-7.4
+* Mon Jun 23 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-14.1
+- Rebuilt.
+
+* Mon Jun 23 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-14
 - Redo the gofast patch (bug #97785).
 
-* Thu Jun 12 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-7.3
-- Fixed a bug in the gofast patch (bug #97226).
+* Thu Jun 12 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-13.1
+- Rebuilt.
 
-* Tue Jun 10 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-7.2
+* Thu Jun 12 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-13
+- Fixed a bug in the gofast patch (bug #97266).
+
+* Tue Jun 10 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-12.1
+- Rebuilt.
+
+* Tue Jun 10 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-12
 - Go faster (bug #69900).
+- Fix man page.
 
-* Thu May 29 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-7.1
+* Wed Jun 04 2003 Elliot Lee <sopwith@redhat.com>
+- rebuilt
+
+* Thu May 29 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-10.1
+- Rebuilt.
+
+* Thu May 29 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-10
+- Use system regex again.
+
+* Thu May 29 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-9
+- Fixed bug in go-fast patch.
+
+* Wed May 28 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-8
 - Go fast (bug #69900).
+- Run test suite.
 
 * Wed Jan 22 2003 Tim Powers <timp@redhat.com> 2.5.1-7
 - rebuilt
