@@ -1,8 +1,8 @@
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.4.2
-Release: 6
-Copyright: GPL
+Release: 7
+License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.gz
 Patch: grep-2.4.2-i18n.patch
@@ -63,6 +63,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Jul 17 2001 Bernhard Rosenkraenzer <bero@redhat.com> 2.4.2-7
+- Fix up the i18n patch - it used to break "grep '[]a]'" (#49003)
+
 * Wed Jun 27 2001 Florian La Roche <Florian.LaRoche@redhat.de>
 - rebuild in new environment
 
