@@ -1,21 +1,22 @@
 %define beta %nil
-%define rel 24
+%define rel 26
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
 %if "%{beta}" != ""
-Release: 4.%{beta}.%{rel}
+Release: 5.%{beta}.%{rel}
 %else
 Release: %{rel}
 %endif
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}%{beta}.tar.bz2
-Patch0: grep-2.5-i18n.patch
-Patch1: grep-2.5.1-oi.patch
-Patch2: grep-2.5.1-manpage.patch
-Patch3: grep-2.5.1-gofast.patch
-Patch4: grep-2.5.1-bracket.patch
+Patch0: grep-2.5.1-fgrep.patch
+Patch1: grep-2.5-i18n.patch
+Patch2: grep-2.5.1-oi.patch
+Patch3: grep-2.5.1-manpage.patch
+Patch4: grep-2.5.1-gofast.patch
+Patch5: grep-2.5.1-bracket.patch
 Prefix: %{_prefix}
 Prereq: /sbin/install-info
 Buildroot: %{_tmppath}/%{name}-%{version}-root
@@ -33,11 +34,12 @@ utility for searching through text.
 
 %prep
 %setup -q -n %{name}-%{version}%{beta}
-%patch0 -p1 -b .i18n
-%patch1 -p1 -b .oi
-%patch2 -p1 -b .manpage
-%patch3 -p1 -b .gofast
-%patch4 -p1 -b .bracket
+%patch0 -p1 -b .fgrep
+%patch1 -p1 -b .i18n
+%patch2 -p1 -b .oi
+%patch3 -p1 -b .manpage
+%patch4 -p1 -b .gofast
+%patch5 -p1 -b .bracket
 
 %build
 [ ! -e configure ] && ./autogen.sh
@@ -85,6 +87,12 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Thu Feb 26 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-26
+- Fix fgrep (bug #116909).
+
+* Fri Feb 13 2004 Elliot Lee <sopwith@redhat.com>
+- rebuilt
+
 * Mon Jan  5 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-24
 - Work around glibc bug #112869 (segfault in re_compile_pattern).
 - Avoid patching Makefile.am, to avoid automake/autoconf weirdness.

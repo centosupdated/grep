@@ -1,6 +1,5 @@
-diff -ur grep-2.5.1.orig/lib/regex.c grep-2.5.1/lib/regex.c
---- grep-2.5.1.orig/lib/regex.c	2001-04-02 20:04:45.000000000 +0200
-+++ grep-2.5.1/lib/regex.c	2002-08-14 12:27:01.000000000 +0200
+--- grep-2.5.1/lib/regex.c.i18n	2001-04-02 19:04:45.000000000 +0100
++++ grep-2.5.1/lib/regex.c	2004-02-26 13:09:54.000000000 +0000
 @@ -60,6 +60,10 @@
  #ifdef MBS_SUPPORT
  # define CHAR_TYPE wchar_t
@@ -42,9 +41,8 @@ diff -ur grep-2.5.1.orig/lib/regex.c grep-2.5.1/lib/regex.c
  #else
    int temp = SIGN_EXTEND_CHAR (*(source + 1));
    *dest = *source & 0377;
-diff -ur grep-2.5.1.orig/src/dfa.c grep-2.5.1/src/dfa.c
---- grep-2.5.1.orig/src/dfa.c	2001-09-26 18:57:55.000000000 +0200
-+++ grep-2.5.1/src/dfa.c	2002-08-14 12:27:01.000000000 +0200
+--- grep-2.5.1/src/dfa.c.i18n	2001-09-26 17:57:55.000000000 +0100
++++ grep-2.5.1/src/dfa.c	2004-02-26 13:09:54.000000000 +0000
 @@ -414,7 +414,7 @@
  
  /* This function fetch a wide character, and update cur_mb_len,
@@ -121,9 +119,8 @@ diff -ur grep-2.5.1.orig/src/dfa.c grep-2.5.1/src/dfa.c
  	}
      }
    while ((wc = wc1) != L']');
-diff -ur grep-2.5.1.orig/src/grep.c grep-2.5.1/src/grep.c
---- grep-2.5.1.orig/src/grep.c	2002-03-26 16:54:12.000000000 +0100
-+++ grep-2.5.1/src/grep.c	2002-08-14 12:27:01.000000000 +0200
+--- grep-2.5.1/src/grep.c.i18n	2002-03-26 15:54:12.000000000 +0000
++++ grep-2.5.1/src/grep.c	2004-02-26 13:09:54.000000000 +0000
 @@ -30,6 +30,12 @@
  # include <sys/time.h>
  # include <sys/resource.h>
@@ -175,9 +172,8 @@ diff -ur grep-2.5.1.orig/src/grep.c grep-2.5.1/src/grep.c
    (*compile)(keys, keycc);
  
    if ((argc - optind > 1 && !no_filenames) || with_filenames)
-diff -ur grep-2.5.1.orig/src/search.c grep-2.5.1/src/search.c
---- grep-2.5.1.orig/src/search.c	2001-04-19 05:42:14.000000000 +0200
-+++ grep-2.5.1/src/search.c	2002-08-14 12:27:51.000000000 +0200
+--- grep-2.5.1/src/search.c.i18n	2004-02-26 13:09:54.000000000 +0000
++++ grep-2.5.1/src/search.c	2004-02-26 13:17:12.000000000 +0000
 @@ -149,15 +149,16 @@
  static char*
  check_multibyte_string(char const *buf, size_t size)
@@ -257,57 +253,39 @@ diff -ur grep-2.5.1.orig/src/search.c grep-2.5.1/src/search.c
  #endif /* MBS_SUPPORT */
  
    buflim = buf + size;
-@@ -363,8 +378,12 @@
- 		{
- #ifdef MBS_SUPPORT
- 		  if (MB_CUR_MAX > 1)
--		    free(mb_properties);
--#endif
-+                    {
-+                      if (match_icase)
-+                        free ((char*)buf);
-+                      free(mb_properties);
-+                    }
-+#endif /* MBS_SUPPORT */
- 		  return (size_t)-1;
- 		}
- 	      beg += offset;
-@@ -462,18 +481,29 @@
- 	} /* for Regex patterns.  */
-     } /* for (beg = end ..) */
+@@ -455,8 +470,13 @@
+ 
+  failure:
  #ifdef MBS_SUPPORT
 -  if (MB_CUR_MAX > 1 && mb_properties)
 -    free (mb_properties);
 +  if (MB_CUR_MAX > 1)
 +    {
-+      if (match_icase)
-+        free((char*)buf);
 +      if (mb_properties)
-+        free(mb_properties);
++	free (mb_properties);
++      if (match_icase)
++	free ((char *) buf);
 +    }
  #endif /* MBS_SUPPORT */
    return (size_t) -1;
  
-  success:
-+  ret_val = beg - buf;
+@@ -467,8 +487,13 @@
+ 
+  success_in_start_and_len:
  #ifdef MBS_SUPPORT
 -  if (MB_CUR_MAX > 1 && mb_properties)
 -    free (mb_properties);
 +  if (MB_CUR_MAX > 1)
 +    {
-+      if (match_icase)
-+        free((char*)buf);
 +      if (mb_properties)
-+        free(mb_properties);
++	free (mb_properties);
++      if (match_icase)
++	free ((char *) buf);
 +    }
  #endif /* MBS_SUPPORT */
-   *match_size = end - beg;
--  return beg - buf;
-+  return ret_val;
- }
- 
- static void
-@@ -506,10 +536,19 @@
+   *match_size = len;
+   return start;
+@@ -504,10 +529,19 @@
    register size_t len;
    char eol = eolbyte;
    struct kwsmatch kwsmatch;
@@ -329,87 +307,31 @@ diff -ur grep-2.5.1.orig/src/search.c grep-2.5.1/src/search.c
  #endif /* MBS_SUPPORT */
  
    for (beg = buf; beg <= buf + size; ++beg)
-@@ -518,8 +557,12 @@
-       if (offset == (size_t) -1)
- 	{
- #ifdef MBS_SUPPORT
--	  if (MB_CUR_MAX > 1)
--	    free(mb_properties);
-+          if (MB_CUR_MAX > 1)
-+            {
-+              if (match_icase)
-+                free ((char*)buf);
-+              free(mb_properties);
-+            }
- #endif /* MBS_SUPPORT */
- 	  return offset;
- 	}
-@@ -532,11 +575,16 @@
-       if (exact)
- 	{
- 	  *match_size = len;
-+          ret_val = beg - buf;
- #ifdef MBS_SUPPORT
--	  if (MB_CUR_MAX > 1)
--	    free (mb_properties);
-+          if (MB_CUR_MAX > 1)
-+            {
-+              if (match_icase)
-+                free ((char*)buf);
-+              free(mb_properties);
-+            }
- #endif /* MBS_SUPPORT */
--	  return beg - buf;
-+	  return ret_val;
- 	}
-       if (match_lines)
- 	{
-@@ -557,8 +605,12 @@
- 		if (offset == (size_t) -1)
- 		  {
- #ifdef MBS_SUPPORT
--		    if (MB_CUR_MAX > 1)
--		      free (mb_properties);
-+                    if (MB_CUR_MAX > 1)
-+                      {
-+                        if (match_icase)
-+                          free ((char*)buf);
-+                        free(mb_properties);
-+                      }
- #endif /* MBS_SUPPORT */
- 		    return offset;
- 		  }
-@@ -574,7 +626,12 @@
- 
+@@ -565,7 +599,12 @@
+  failure:
  #ifdef MBS_SUPPORT
    if (MB_CUR_MAX > 1)
 -    free (mb_properties);
 +    {
 +      if (match_icase)
-+        free((char*)buf);
++        free((char *) buf);
 +      if (mb_properties)
 +        free(mb_properties);
 +    }
  #endif /* MBS_SUPPORT */
    return -1;
  
-@@ -584,11 +641,17 @@
-   while (buf < beg && beg[-1] != eol)
-     --beg;
-   *match_size = end - beg;
-+  ret_val = beg - buf;
+@@ -581,7 +620,12 @@
+   *match_size = len;
  #ifdef MBS_SUPPORT
    if (MB_CUR_MAX > 1)
 -    free (mb_properties);
 +    {
-+      if (match_icase)
-+        free((char*)buf);
 +      if (mb_properties)
-+        free(mb_properties);
++	free (mb_properties);
++      if (match_icase)
++	free ((char *) buf);
 +    }
  #endif /* MBS_SUPPORT */
--  return beg - buf;
-+  return ret_val;
+   return beg - buf;
  }
- 
- #if HAVE_LIBPCRE
