@@ -11,6 +11,7 @@ Patch2: grep-2.5-i18n.patch
 Patch3: grep-2.5.1-oi.patch
 Patch4: grep-2.5.1-manpage.patch
 Patch5: grep-2.5.1-color.patch
+Patch6: grep-2.5.1-icolor.patch
 Patch10: grep-2.5.1-egf-speedup.patch
 Patch11: grep-2.5.1-dfa-optional.patch
 Patch12: grep-2.5.1-tests.patch
@@ -37,6 +38,7 @@ utility for searching through text.
 %patch3 -p1 -b .oi
 %patch4 -p1 -b .manpage
 %patch5 -p1 -b .color
+%patch6 -p1 -b .icolor
 %patch10 -p1 -b .egf-speedup
 %patch11 -p1 -b .dfa-optional
 %patch12 -p1 -b .tests
@@ -88,6 +90,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Fri Jan  7 2005 Tim Waugh <twaugh@redhat.com>
+- Removed redundant (and incorrect) code in prline.
+
 * Fri Jan  7 2005 Tim Waugh <twaugh@redhat.com> 2.5.1-46
 - More -w tests from Jakub Jelinek.
 - Rebased on 2.5.1a.
