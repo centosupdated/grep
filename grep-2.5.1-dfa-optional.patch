@@ -64,16 +64,3 @@
  	    goto success_in_beg_and_end;
  	}
        else
-@@ -450,7 +475,11 @@
- 		    if ((start == 0 || !WCHAR ((unsigned char) beg[start - 1]))
- 			&& (len == end - beg - 1
- 			    || !WCHAR ((unsigned char) beg[start + len])))
--		      goto success_in_start_and_len;
-+		      {
-+			if (len == 0)
-+			  len++;
-+			goto success_in_start_and_len;
-+		      }
- 		    if (len > 0)
- 		      {
- 			/* Try a shorter length anchored at the same place. */

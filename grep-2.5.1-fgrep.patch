@@ -56,7 +56,7 @@
  			&& (len == end - beg - 1
  			    || !WCHAR ((unsigned char) beg[start + len])))
 -		      goto success;
-+		      goto success_in_start_and_len;
++		      goto success_in_beg_and_end;
  		    if (len > 0)
  		      {
  			/* Try a shorter length anchored at the same place. */
