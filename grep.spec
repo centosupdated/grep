@@ -4,7 +4,7 @@ Version: 2.5.1
 Release: 45
 License: GPL
 Group: Applications/Text
-Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
+Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}a.tar.bz2
 Patch0: grep-2.5.1-fgrep.patch
 Patch1: grep-2.5.1-bracket.patch
 Patch2: grep-2.5-i18n.patch
@@ -30,7 +30,7 @@ You should install grep on your system, because it is a very useful
 utility for searching through text.
 
 %prep
-%setup -q
+%setup -q -n %{name}-%{version}a
 %patch0 -p1 -b .fgrep
 %patch1 -p1 -b .bracket
 %patch2 -p1 -b .i18n
@@ -88,6 +88,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Fri Jan  7 2005 Tim Waugh <twaugh@redhat.com>
+- Rebased on 2.5.1a.
+
 * Fri Dec 31 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-45
 - More tests (Jakub Jelinek).
 - Jakub Jelinek's much improved -Fi algorithm.
