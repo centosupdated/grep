@@ -86,6 +86,7 @@ fi
 
 %changelog
 * Fri Dec 31 2004 Tim Waugh <twaugh@redhat.com>
+- Jakub Jelinek's much improved -Fi algorithm.
 - Removed bogus part of grep-2.5.1-fgrep patch.
 
 * Tue Dec 21 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-44
