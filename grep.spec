@@ -1,5 +1,5 @@
 %define beta %nil
-%define rel 17.3
+%define rel 17.4
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
@@ -81,7 +81,10 @@ fi
 %{_mandir}/*/*
 
 %changelog
-* Mon Dec 08 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17.3
+* Wed Dec 10 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17.4
+- Another multibyte efficiency bug-fix (bug #111800).
+
+* Mon Dec  8 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17.3
 - Fixed -o -i properly (bug #111489).
 
 * Sat Dec  6 2003 Tim Waugh <twaugh@redhat.com>
