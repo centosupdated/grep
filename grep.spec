@@ -1,7 +1,7 @@
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
-Release: 31
+Release: 32
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
@@ -10,7 +10,7 @@ Patch1: grep-2.5.1-bracket.patch
 Patch2: grep-2.5-i18n.patch
 Patch3: grep-2.5.1-oi.patch
 Patch4: grep-2.5.1-manpage.patch
-Patch5: grep-2.5.1-gofast.patch
+Patch5: grep-2.5.1-egf-speedup.patch
 URL: http://www.gnu.org/software/grep/
 Prereq: /sbin/install-info
 Buildroot: %{_tmppath}/%{name}-%{version}-root
@@ -33,7 +33,7 @@ utility for searching through text.
 %patch2 -p1 -b .i18n
 %patch3 -p1 -b .oi
 %patch4 -p1 -b .manpage
-%patch5 -p1 -b .gofast
+%patch5 -p1 -b .egf-speedup
 
 %build
 [ ! -e configure ] && ./autogen.sh
@@ -81,6 +81,11 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Wed Nov  3 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-32
+- Remove mb-caching hack.
+- Better multibyte handling in EGexecute().
+- Don't need regex.c changes in grep-2.5-i18n.patch.
+
 * Wed Oct 13 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-31
 - Make 'grep -F' avoid UTF-8 processing if the pattern contains no
   multibyte characters (bug #133932).
