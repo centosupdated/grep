@@ -1,7 +1,7 @@
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
-Release: 43
+Release: 44
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
@@ -85,6 +85,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Dec 21 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-44
+- Fixed -Fi for multibyte input (bug #143079).
+
 * Thu Dec 16 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-43
 - Bypass kwset matching when ignoring case and processing multibyte input
   (bug #143079).
