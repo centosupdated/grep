@@ -83,6 +83,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Wed Nov 10 2004 Tim Waugh <twaugh@redhat.com>
+- Prevent false matches when DFA is disabled (bug #138558).
+
 * Mon Nov  8 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-36
 - Automatically disable DFA when processing multibyte input.  GREP_USE_DFA
   environment variable overrides.
