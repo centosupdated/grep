@@ -1,7 +1,7 @@
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
-Release: 35
+Release: 36
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
@@ -83,6 +83,10 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Mon Nov  8 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-36
+- Automatically disable DFA when processing multibyte input.  GREP_USE_DFA
+  environment variable overrides.
+
 * Fri Nov  5 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-35
 - Fixes to egf-speedup patch: now it does not change any functionality,
   as intended.
