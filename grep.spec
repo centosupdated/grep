@@ -1,7 +1,7 @@
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
-Release: 34
+Release: 35
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
@@ -11,6 +11,7 @@ Patch2: grep-2.5-i18n.patch
 Patch3: grep-2.5.1-oi.patch
 Patch4: grep-2.5.1-manpage.patch
 Patch5: grep-2.5.1-egf-speedup.patch
+Patch6: grep-2.5.1-dfa-optional.patch
 URL: http://www.gnu.org/software/grep/
 Prereq: /sbin/install-info
 Buildroot: %{_tmppath}/%{name}-%{version}-root
@@ -34,6 +35,7 @@ utility for searching through text.
 %patch3 -p1 -b .oi
 %patch4 -p1 -b .manpage
 %patch5 -p1 -b .egf-speedup
+%patch6 -p1 -b .dfa-optional
 
 %build
 [ ! -e configure ] && ./autogen.sh
@@ -81,6 +83,11 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Fri Nov  5 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-35
+- Fixes to egf-speedup patch: now it does not change any functionality,
+  as intended.
+- GREP_NO_DFA now turns off the DFA engine, for performance testing.
+
 * Thu Nov  4 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-34
 - More improvements to egf-speedup patch (bug #138076).
 
