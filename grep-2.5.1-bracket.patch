@@ -4,8 +4,8 @@
  		      work_mbc->coll_elems[work_mbc->ncoll_elems++] = elem;
  		    }
   		}
--	      wc = WEOF;
-+	      wc1 = wc = WEOF;
+-	      wc = -1;
++	      wc1 = wc = -1;
  	    }
  	  else
  	    /* We treat '[' as a normal character here.  */

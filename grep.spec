@@ -1,22 +1,16 @@
-%define beta %nil
-%define rel 26
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
-%if "%{beta}" != ""
-Release: 5.%{beta}.%{rel}
-%else
-Release: %{rel}
-%endif
+Release: 28
 License: GPL
 Group: Applications/Text
-Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}%{beta}.tar.bz2
+Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
 Patch0: grep-2.5.1-fgrep.patch
-Patch1: grep-2.5-i18n.patch
-Patch2: grep-2.5.1-oi.patch
-Patch3: grep-2.5.1-manpage.patch
-Patch4: grep-2.5.1-gofast.patch
-Patch5: grep-2.5.1-bracket.patch
+Patch1: grep-2.5.1-bracket.patch
+Patch2: grep-2.5-i18n.patch
+Patch3: grep-2.5.1-oi.patch
+Patch4: grep-2.5.1-manpage.patch
+Patch5: grep-2.5.1-gofast.patch
 Prefix: %{_prefix}
 Prereq: /sbin/install-info
 Buildroot: %{_tmppath}/%{name}-%{version}-root
@@ -33,13 +27,13 @@ You should install grep on your system, because it is a very useful
 utility for searching through text.
 
 %prep
-%setup -q -n %{name}-%{version}%{beta}
+%setup -q -n %{name}-%{version}
 %patch0 -p1 -b .fgrep
-%patch1 -p1 -b .i18n
-%patch2 -p1 -b .oi
-%patch3 -p1 -b .manpage
-%patch4 -p1 -b .gofast
-%patch5 -p1 -b .bracket
+%patch1 -p1 -b .bracket
+%patch2 -p1 -b .i18n
+%patch3 -p1 -b .oi
+%patch4 -p1 -b .manpage
+%patch5 -p1 -b .gofast
 
 %build
 [ ! -e configure ] && ./autogen.sh
@@ -87,6 +81,14 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue May 18 2004 Jeremy Katz <katzj@redhat.com> 2.5.1-28
+- rebuild
+
+* Tue May 18 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-27
+- Fix dfa multibyte character class matching when -i is used (bug #123363).
+- Use bracket patch before i18n patch to make it clear that the bug exists
+  upstream.
+
 * Thu Feb 26 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-26
 - Fix fgrep (bug #116909).
 

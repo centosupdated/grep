@@ -41,8 +41,8 @@
  #else
    int temp = SIGN_EXTEND_CHAR (*(source + 1));
    *dest = *source & 0377;
---- grep-2.5.1/src/dfa.c.i18n	2001-09-26 17:57:55.000000000 +0100
-+++ grep-2.5.1/src/dfa.c	2004-02-26 13:09:54.000000000 +0000
+--- grep-2.5.1/src/dfa.c	2004-02-26 13:09:54.000000000 +0000
++++ grep-2.5.1/src/dfa.c	2004-05-18 16:43:31.189200479 +0100
 @@ -414,7 +414,7 @@
  
  /* This function fetch a wide character, and update cur_mb_len,
@@ -83,8 +83,8 @@
  		      work_mbc->coll_elems[work_mbc->ncoll_elems++] = elem;
  		    }
   		}
--	      wc = -1;
-+	      wc = WEOF;
+-	      wc1 = wc = -1;
++	      wc1 = wc = WEOF;
  	    }
  	  else
  	    /* We treat '[' as a normal character here.  */
@@ -119,6 +119,15 @@
  	}
      }
    while ((wc = wc1) != L']');
+@@ -2552,6 +2552,8 @@
+     }
+ 
+   /* match with a character?  */
++  if (case_fold)
++    wc = towlower (wc);
+   for (i = 0; i<work_mbc->nchars; i++)
+     {
+       if (wc == work_mbc->chars[i])
 --- grep-2.5.1/src/grep.c.i18n	2002-03-26 15:54:12.000000000 +0000
 +++ grep-2.5.1/src/grep.c	2004-02-26 13:09:54.000000000 +0000
 @@ -30,6 +30,12 @@
