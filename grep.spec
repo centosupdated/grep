@@ -1,7 +1,7 @@
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
-Release: 28
+Release: 29
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
@@ -15,7 +15,7 @@ Prefix: %{_prefix}
 Prereq: /sbin/install-info
 Buildroot: %{_tmppath}/%{name}-%{version}-root
 Requires: pcre
-Buildrequires: pcre-devel
+Buildrequires: pcre-devel, texinfo, gettext
 
 %description
 The GNU versions of commonly used grep utilities.  Grep searches
@@ -81,6 +81,12 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Jun 15 2004 Elliot Lee <sopwith@redhat.com>
+- rebuilt
+
+* Fri Jun  4 2004 Tim Waugh <twaugh@redhat.com>
+- More build requirements (bug #125323).
+
 * Tue May 18 2004 Jeremy Katz <katzj@redhat.com> 2.5.1-28
 - rebuild
 
