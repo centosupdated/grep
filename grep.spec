@@ -13,6 +13,7 @@ Patch4: grep-2.5.1-manpage.patch
 Patch5: grep-2.5.1-color.patch
 Patch10: grep-2.5.1-egf-speedup.patch
 Patch11: grep-2.5.1-dfa-optional.patch
+Patch12: grep-2.5.1-tests.patch
 URL: http://www.gnu.org/software/grep/
 Prereq: /sbin/install-info
 Buildroot: %{_tmppath}/%{name}-%{version}-root
@@ -38,6 +39,8 @@ utility for searching through text.
 %patch5 -p1 -b .color
 %patch10 -p1 -b .egf-speedup
 %patch11 -p1 -b .dfa-optional
+%patch12 -p1 -b .tests
+chmod a+x tests/fmbtest.sh
 
 %build
 [ ! -e configure ] && ./autogen.sh
@@ -86,6 +89,7 @@ fi
 
 %changelog
 * Fri Dec 31 2004 Tim Waugh <twaugh@redhat.com>
+- More tests (Jakub Jelinek).
 - Jakub Jelinek's much improved -Fi algorithm.
 - Removed bogus part of grep-2.5.1-fgrep patch.
 
