@@ -1,5 +1,5 @@
 %define beta %nil
-%define rel 7.6
+%define rel 7.7
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
@@ -11,8 +11,8 @@ Release: %{rel}
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}%{beta}.tar.bz2
-Patch0: grep-2.5.1-oi.patch
-Patch1: grep-2.5-i18n.patch
+Patch0: grep-2.5-i18n.patch
+Patch1: grep-2.5.1-oi.patch
 Patch2: grep-2.5.1-gofast.patch
 Patch3: grep-2.5.1-manpage.patch
 Prefix: %{_prefix}
@@ -32,8 +32,8 @@ utility for searching through text.
 
 %prep
 %setup -q -n %{name}-%{version}%{beta}
-%patch0 -p1 -b .oi
-%patch1 -p1 -b .i18n
+%patch0 -p1 -b .i18n
+%patch1 -p1 -b .oi
 %patch2 -p1 -b .gofast
 %patch3 -p1 -b .manpage
 
@@ -79,6 +79,15 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Wed Dec 10 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-7.7
+- Another multibyte efficiency bug-fix (bug #111800).
+
+* Mon Dec  8 2003 Tim Waugh <twaugh@redhat.com>
+- Fixed -o -i properly (bug #111489).
+
+* Sat Dec  6 2003 Tim Waugh <twaugh@redhat.com>
+- Another bug-fix for UTF-8 speed-up patch (bug #111614).
+
 * Fri Nov 21 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-7.6
 - Fixed man page (bug #106267).
 - Fixed another three multibyte efficiency bugs.
