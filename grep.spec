@@ -1,5 +1,5 @@
 %define beta %nil
-%define rel 17
+%define rel 17.2
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
@@ -14,7 +14,6 @@ Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}%{beta}.tar.bz2
 Patch0: grep-2.5.1-oi.patch
 Patch1: grep-2.5-i18n.patch
 Patch2: grep-2.5.1-manpage.patch
-# This patch isn't applied; it doesn't work (but shows where the problem is.)
 Patch3: grep-2.5.1-gofast.patch
 Patch4: grep-2.5.1-efgrep.patch
 Prefix: %{_prefix}
@@ -37,7 +36,7 @@ utility for searching through text.
 %patch0 -p1 -b .oi
 %patch1 -p1 -b .i18n
 %patch2 -p1 -b .manpage
-#%patch3 -p1 -b .gofast
+%patch3 -p1 -b .gofast
 %patch4 -p1 -b .efgrep
 
 %build
@@ -82,6 +81,14 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Fri Nov 21 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17.2
+- Another two multibyte efficiency bug-fixes (bug #110524).
+
+* Tue Nov 11 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17.1
+- Fixed man page bug (bug #106267).
+- Turn on multibyte efficiency patch again.
+- Fixed a multibyte efficiency bug.
+
 * Thu Sep 18 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17
 - Use symlinks for egrep/fgrep, rather than shell script wrappers.
 
