@@ -1,5 +1,5 @@
 %define beta %nil
-%define rel 17.4
+%define rel 24
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
@@ -15,7 +15,7 @@ Patch0: grep-2.5-i18n.patch
 Patch1: grep-2.5.1-oi.patch
 Patch2: grep-2.5.1-manpage.patch
 Patch3: grep-2.5.1-gofast.patch
-Patch4: grep-2.5.1-efgrep.patch
+Patch4: grep-2.5.1-bracket.patch
 Prefix: %{_prefix}
 Prereq: /sbin/install-info
 Buildroot: %{_tmppath}/%{name}-%{version}-root
@@ -37,7 +37,7 @@ utility for searching through text.
 %patch1 -p1 -b .oi
 %patch2 -p1 -b .manpage
 %patch3 -p1 -b .gofast
-%patch4 -p1 -b .efgrep
+%patch4 -p1 -b .bracket
 
 %build
 [ ! -e configure ] && ./autogen.sh
@@ -54,6 +54,10 @@ rm -rf $RPM_BUILD_ROOT%{_prefix}/bin
 %endif
 gzip -9f $RPM_BUILD_ROOT%{_infodir}/grep*
 rm -f $RPM_BUILD_ROOT%{_infodir}/dir
+
+# Use symlinks for egrep and fgrep
+ln -sf grep $RPM_BUILD_ROOT/bin/egrep
+ln -sf grep $RPM_BUILD_ROOT/bin/fgrep
 
 %find_lang %name
 
@@ -81,22 +85,31 @@ fi
 %{_mandir}/*/*
 
 %changelog
-* Wed Dec 10 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17.4
+* Mon Jan  5 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-24
+- Work around glibc bug #112869 (segfault in re_compile_pattern).
+- Avoid patching Makefile.am, to avoid automake/autoconf weirdness.
+
+* Wed Dec 10 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-23
 - Another multibyte efficiency bug-fix (bug #111800).
 
-* Mon Dec  8 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17.3
+* Mon Dec  8 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-22
+- Fixed [:alpha:]-type character classes (bug #108484).
 - Fixed -o -i properly (bug #111489).
 
-* Sat Dec  6 2003 Tim Waugh <twaugh@redhat.com>
-- Another bug-fix for UTF-8 speed-up patch (bug #111614).
+* Sat Dec  6 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-21
+- Fixed 'fgrep -i' (bug #111614).
 
-* Fri Nov 21 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17.2
+* Fri Nov 21 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-20
 - Another two multibyte efficiency bug-fixes (bug #110524).
 
-* Tue Nov 11 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17.1
-- Fixed man page bug (bug #106267).
-- Turn on multibyte efficiency patch again.
+* Thu Nov  6 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-19
 - Fixed a multibyte efficiency bug.
+
+* Thu Nov  6 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-18
+- Turn on multibyte efficiency patch again to shake out bugs.
+
+* Wed Oct  8 2003 Tim Waugh <twaugh@redhat.com>
+- Fixed man page bug (bug #106267).
 
 * Thu Sep 18 2003 Tim Waugh <twaugh@redhat.com> 2.5.1-17
 - Use symlinks for egrep/fgrep, rather than shell script wrappers.
