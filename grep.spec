@@ -91,6 +91,7 @@ fi
 
 %changelog
 * Fri Jan  7 2005 Tim Waugh <twaugh@redhat.com>
+- Cache MB_CUR_MAX value in egf-speedup patch.
 - Fixed variable shadowing in egf-speedup patch.
 - Removed redundant (and incorrect) code in prline.
 
