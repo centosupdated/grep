@@ -1,7 +1,7 @@
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
-Release: 33
+Release: 34
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
@@ -81,6 +81,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Thu Nov  4 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-34
+- More improvements to egf-speedup patch (bug #138076).
+
 * Thu Nov  4 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-33
 - Small improvements to egf-speedup patch.
 
