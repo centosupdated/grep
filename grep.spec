@@ -85,6 +85,10 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Thu Dec 16 2004 Tim Waugh <twaugh@redhat.com>
+- Bypass kwset matching when ignoring case and processing multibyte input
+  (bug #143079).
+
 * Tue Dec 14 2004 Tim Waugh <twaugh@redhat.com> 2.5.1-42
 - Further UTF-8 processing avoided since a '\n' byte is always an
   end-of-line character in that encoding.
