@@ -1,16 +1,18 @@
 %define beta %nil
-%define rel 1
+%define rel 7
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
 %if "%{beta}" != ""
-Release: 0.%{beta}.%{rel}
+Release: 3.%{beta}.%{rel}
 %else
 Release: %{rel}
 %endif
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}%{beta}.tar.bz2
+Patch0: grep-2.5.1-oi.patch
+Patch1: grep-2.5-i18n.patch
 Prefix: %{_prefix}
 Prereq: /sbin/install-info
 Buildroot: %{_tmppath}/%{name}-%{version}-root
@@ -28,6 +30,8 @@ utility for searching through text.
 
 %prep
 %setup -q -n %{name}-%{version}%{beta}
+%patch0 -p1 -b .oi
+%patch1 -p1 -b .i18n
 
 %build
 [ ! -e configure ] && ./autogen.sh
@@ -43,6 +47,7 @@ mv $RPM_BUILD_ROOT%{_prefix}/bin/* $RPM_BUILD_ROOT/bin
 rm -rf $RPM_BUILD_ROOT%{_prefix}/bin
 %endif
 gzip -9f $RPM_BUILD_ROOT%{_infodir}/grep*
+rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 
 %find_lang %name
 
@@ -66,10 +71,29 @@ fi
 %else
 %{_prefix}/bin/*
 %endif
-%{_infodir}/*.info.gz
+%{_infodir}/*.info*.gz
 %{_mandir}/*/*
 
 %changelog
+* Wed Jan 22 2003 Tim Powers <timp@redhat.com>
+- rebuilt
+
+* Tue Nov 19 2002 Tim Waugh <twaugh@redhat.com> 2.5.1-6
+- i18n patch.
+
+* Mon Oct 21 2002 Tim Waugh <twaugh@redhat.com> 2.5.1-5
+- Don't install /usr/share/info/dir.
+- Fix -o -i (bug #72641).
+
+* Sat Jul 20 2002 Florian La Roche <Florian.LaRoche@redhat.de>
+- install all info files #69204
+
+* Fri Jun 21 2002 Tim Powers <timp@redhat.com>
+- automated rebuild
+
+* Thu May 23 2002 Tim Powers <timp@redhat.com>
+- automated rebuild
+
 * Tue Mar 26 2002 Bernhard Rosenkraenzer <bero@redhat.com> 2.5.1-1
 - 2.5.1
 
