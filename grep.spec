@@ -15,6 +15,7 @@ Patch6: grep-2.5.1-icolor.patch
 Patch10: grep-2.5.1-egf-speedup.patch
 Patch11: grep-2.5.1-dfa-optional.patch
 Patch12: grep-2.5.1-tests.patch
+Patch13: grep-2.5.1-w.patch
 URL: http://www.gnu.org/software/grep/
 Prereq: /sbin/install-info
 Buildroot: %{_tmppath}/%{name}-%{version}-root
@@ -42,6 +43,7 @@ utility for searching through text.
 %patch10 -p1 -b .egf-speedup
 %patch11 -p1 -b .dfa-optional
 %patch12 -p1 -b .tests
+%patch13 -p1 -b .w
 chmod a+x tests/fmbtest.sh
 
 %build
@@ -91,6 +93,7 @@ fi
 
 %changelog
 * Fri Jan  7 2005 Tim Waugh <twaugh@redhat.com>
+- Fixed -w handling for EGexecute.  Now 'make check' passes.
 - Cache MB_CUR_MAX value in egf-speedup patch.
 - Fixed variable shadowing in egf-speedup patch.
 - Removed redundant (and incorrect) code in prline.
