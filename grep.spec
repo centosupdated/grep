@@ -92,6 +92,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Mon Jun 27 2005 Tim Waugh <twaugh@redhat.com>
+- Fix 'grep -Fw' for encodings other than UTF-8 (bug #161700).
+
 * Wed Apr 13 2005 Tim Waugh <twaugh@redhat.com>
 - Build requires recent pcre-devel (bug #154626).
 

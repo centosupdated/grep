@@ -659,7 +659,7 @@
 +		}
 +	      else
 +#endif /* MBS_SUPPORT */
-+		if (beg + len >= buf + size && !WCHAR ((unsigned char) beg[len]))
++		if (beg + len >= buf + size || !WCHAR ((unsigned char) beg[len]))
 +		  word_match = 1;
 +	      if (word_match)
 +		{
