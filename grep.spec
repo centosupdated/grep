@@ -1,7 +1,7 @@
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
-Release: 49
+Release: 50
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}a.tar.bz2
@@ -92,6 +92,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Jun 28 2005 Tim Waugh <twaugh@redhat.com> 2.5.1-50
+- Futher fixing for bug #161700.
+
 * Mon Jun 27 2005 Tim Waugh <twaugh@redhat.com> 2.5.1-49
 - Fix 'grep -Fw' for encodings other than UTF-8 (bug #161700).
 
