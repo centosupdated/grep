@@ -93,7 +93,7 @@ fi
 
 %changelog
 * Tue Jun 28 2005 Tim Waugh <twaugh@redhat.com> 2.5.1-50
-- Futher fixing for bug #161700.
+- Further fixing for bug #161700.
 
 * Mon Jun 27 2005 Tim Waugh <twaugh@redhat.com> 2.5.1-49
 - Fix 'grep -Fw' for encodings other than UTF-8 (bug #161700).
