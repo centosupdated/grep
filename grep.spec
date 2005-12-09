@@ -1,7 +1,7 @@
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
-Release: 51
+Release: 51.1
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}a.tar.bz2
@@ -92,6 +92,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Fri Dec 09 2005 Jesse Keating <jkeating@redhat.com>
+- rebuilt
+
 * Thu Sep 29 2005 Tim Waugh <twaugh@redhat.com> 2.5.1-51
 - Prevent 'grep -Fw ""' from busy-looping (bug #169524).
 
