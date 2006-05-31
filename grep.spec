@@ -1,7 +1,7 @@
 Summary: The GNU versions of grep pattern matching utilities.
 Name: grep
 Version: 2.5.1
-Release: 53
+Release: 54
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}a.tar.bz2
@@ -12,6 +12,7 @@ Patch3: grep-2.5.1-oi.patch
 Patch4: grep-2.5.1-manpage.patch
 Patch5: grep-2.5.1-color.patch
 Patch6: grep-2.5.1-icolor.patch
+Patch7: grep-skip.patch
 Patch10: grep-2.5.1-egf-speedup.patch
 Patch11: grep-2.5.1-dfa-optional.patch
 Patch12: grep-2.5.1-tests.patch
@@ -40,6 +41,7 @@ utility for searching through text.
 %patch4 -p1 -b .manpage
 %patch5 -p1 -b .color
 %patch6 -p1 -b .icolor
+%patch7 -p1 -b .skip
 %patch10 -p1 -b .egf-speedup
 %patch11 -p1 -b .dfa-optional
 %patch12 -p1 -b .tests
@@ -94,6 +96,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Wed May 31 2006 Tim Waugh <twaugh@redhat.com> 2.5.1-54
+- Applied upstream patch to fix '-D skip' (bug #189580).
+
 * Mon Feb 20 2006 Tim Waugh <twaugh@redhat.com> 2.5.1-53
 - Applied Tim Robbins' patch for 'grep -w' (bug #179698).
 
