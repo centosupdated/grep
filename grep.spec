@@ -1,6 +1,4 @@
 Summary: The GNU versions of grep pattern matching utilities
-- Adhere to packaging guidelines.
-- Resolves: #225857
 Name: grep
 Version: 2.5.1
 Release: 58%{?dist}
