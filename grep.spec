@@ -1,7 +1,7 @@
 Summary: The GNU versions of grep pattern matching utilities
 Name: grep
 Version: 2.5.1
-Release: 58%{?dist}
+Release: 59%{?dist}
 License: GPL
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}a.tar.bz2
@@ -103,6 +103,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Feb 19 2008 Fedora Release Engineering <rel-eng@fedoraproject.org> - 2.5.1-59
+- Autorebuild for GCC 4.3
+
 * Fri Apr 20 2007 Stepan Kasal <skasal@redhat.com> - 2.5.1-58
 - Adhere to packaging guidelines.
 - Resolves: #225857
