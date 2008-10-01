@@ -1,10 +1,10 @@
 Summary: The GNU versions of grep pattern matching utilities
 Name: grep
-Version: 2.5.1
-Release: 60%{?dist}
+Version: 2.5.1a
+Release: 61%{?dist}
 License: GPLv2+
 Group: Applications/Text
-Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}a.tar.bz2
+Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
 Patch0: grep-2.5.1-fgrep.patch
 Patch1: grep-2.5.1-bracket.patch
 Patch2: grep-2.5-i18n.patch
@@ -20,6 +20,8 @@ Patch13: grep-2.5.1-w.patch
 Patch14: grep-P.patch
 Patch15: grep-mem-exhausted.patch
 Patch16: grep-empty-pattern.patch
+Patch17: grep-2.5.1a-pcrewrap.patch
+Patch18: grep-2.5.1a-utf8.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -36,7 +38,7 @@ You should install grep on your system, because it is a very useful
 utility for searching through text.
 
 %prep
-%setup -q -n %{name}-%{version}a
+%setup -q
 %patch0 -p1 -b .fgrep
 %patch1 -p1 -b .bracket
 %patch2 -p1 -b .i18n
@@ -52,7 +54,10 @@ utility for searching through text.
 %patch14 -p1 -b .P
 %patch15 -p1 -b .mem-exhausted
 %patch16 -p1 -b .empty-pattern
+%patch17 -p1 -b .pcrewrap
+%patch18 -p1 -b .utf8
 chmod a+x tests/fmbtest.sh
+chmod a+x tests/pcrewrap.sh
 
 %build
 [ ! -e configure ] && ./autogen.sh
@@ -103,6 +108,11 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Wed Oct 1 2008 Lubomir Rintel <lkundrak@v3.sk> 2.5.1a-61
+- Fix pcre-mode (-P) line wrapping (bug #324781)
+- Match the version with upstream
+- Recode AUTHORS to utf8
+
 * Fri Jul 25 2008 Tom "spot" Callaway <tcallawa@redhat.com> - 2.5.1-60
 - fix license tag
 
