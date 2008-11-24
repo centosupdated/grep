@@ -21,13 +21,11 @@ BuildRequires: pcre-devel >= 3.9-10, texinfo, gettext
 BuildRequires: autoconf automake
 
 %description
-The GNU versions of commonly used grep utilities.  Grep searches
-through textual input for lines which contain a match to a specified
-pattern and then prints the matching lines.  GNU's grep utilities
-include grep, egrep and fgrep.
+The GNU versions of commonly used grep utilities.  Grep searches through
+textual input for lines which contain a match to a specified pattern and then
+prints the matching lines.  GNU's grep utilities include grep, egrep and fgrep.
 
-You should install grep on your system, because it is a very useful
-utility for searching through text.
+GNU grep is needed by many scripts, so it shall be installed on every system.
 
 %prep
 %setup -q
