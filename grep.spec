@@ -3,12 +3,11 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.5.3
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
 Patch0: grep-2.5.3-fedora-tests.patch
-Patch1: grep-2.5.3-mem-exhausted.patch
 Patch2: grep-2.5.3-pcrewrap.patch
 Patch3: grep-2.5.3-case.patch
 Patch4: grep-2.5.3-egf-speedup.patch
@@ -32,7 +31,6 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %prep
 %setup -q
 %patch0 -p1 -b .fedora-tests
-%patch1 -p1 -b .mem-exhausted
 %patch2 -p1 -b .pcrewrap
 %patch3 -p1 -b .case
 %patch4 -p1 -b .egf-speedup
@@ -76,6 +74,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Jan 27 2009 Stepan Kasal <skasal@redhat.com> 2.5.3-3
+- remove grep-mem-exhausted.patch (#481765, #198165)
+
 * Thu Jan  8 2009 Stepan Kasal <skasal@redhat.com> 2.5.3-2
 - fix bug #460641 (a.k.a. 479152)
 
