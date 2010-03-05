@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.5.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
@@ -15,6 +15,8 @@ Patch4: grep-2.5.3-egf-speedup.patch
 Patch40: grep-bz460641.patch
 Patch5: grep-2.5.4-utf8.patch
 Patch6: grep-2.5.4-dfa-optional.patch
+# fix -w switch behaviour broken by dfa-optional.patch
+Patch13: grep-2.5.4-w.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -38,6 +40,7 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %patch40 -p1 -b .bz460641
 %patch5 -p1 -b .utf8
 %patch6 -p1 -b .dfa-optional
+%patch13 -p1 -b .w
 
 %build
 %configure --without-included-regex CPPFLAGS="-I%{_includedir}/pcre"
@@ -77,6 +80,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Fri Mar 05 2010 Jaroslav Škarvada <jskarvad@redhat.com> - 2.5.4-2
+- Added w patch to fix -w switch behaviour broken by dfa-optional patch
+
 * Wed Feb 10 2010 Jaroslav Škarvada <jskarvad@redhat.com> - 2.5.4-1
 - New version: grep-2.5.4 (#502931)
 - Fixed typos in %description
