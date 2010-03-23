@@ -2,21 +2,12 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.5.4
-Release: 2%{?dist}
+Version: 2.6
+Release: 1%{?dist}
 License: GPLv3+
 Group: Applications/Text
-Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.bz2
-Patch0: grep-2.5.3-fedora-tests.patch
-Patch2: grep-2.5.3-pcrewrap.patch
-Patch3: grep-2.5.3-case.patch
-Patch4: grep-2.5.3-egf-speedup.patch
-# bug #460641 (a.k.a. 479152)
-Patch40: grep-bz460641.patch
-Patch5: grep-2.5.4-utf8.patch
-Patch6: grep-2.5.4-dfa-optional.patch
-# fix -w switch behaviour broken by dfa-optional.patch
-Patch13: grep-2.5.4-w.patch
+Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
+Patch0: grep-2.6-sigsegv.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -33,14 +24,7 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 
 %prep
 %setup -q
-%patch0 -p1 -b .fedora-tests
-%patch2 -p1 -b .pcrewrap
-%patch3 -p1 -b .case
-%patch4 -p1 -b .egf-speedup
-%patch40 -p1 -b .bz460641
-%patch5 -p1 -b .utf8
-%patch6 -p1 -b .dfa-optional
-%patch13 -p1 -b .w
+%patch0 -p1 -b .sigsegv
 
 %build
 %configure --without-included-regex CPPFLAGS="-I%{_includedir}/pcre"
@@ -62,11 +46,9 @@ make check ||:
 rm -rf ${RPM_BUILD_ROOT}
 
 %post
-#exec >/dev/null 2>&1
 /sbin/install-info --quiet --info-dir=%{_infodir} %{_infodir}/grep.info.gz || :
 
 %preun
-#exec >/dev/null 2>&1
 if [ $1 = 0 ]; then
 	/sbin/install-info --quiet --info-dir=%{_infodir} --delete %{_infodir}/grep.info.gz || :
 fi
@@ -80,6 +62,12 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Mar 23 2010 Jaroslav Škarvada <jskarvad@redhat.com> - 2.6-1
+- New version: grep-2.6
+- Added sigsegv patch (after release patch from upstream)
+- Dropped obsoleted patches: fedora-tests, pcrewrap, case, egf-speedup,
+  bz460641, utf8, dfa-optional, w
+
 * Fri Mar 05 2010 Jaroslav Škarvada <jskarvad@redhat.com> - 2.5.4-2
 - Added w patch to fix -w switch behaviour broken by dfa-optional patch
 
