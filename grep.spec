@@ -2,12 +2,11 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.6
+Version: 2.6.1
 Release: 1%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
-Patch0: grep-2.6-sigsegv.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -24,7 +23,6 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 
 %prep
 %setup -q
-%patch0 -p1 -b .sigsegv
 
 %build
 %configure --without-included-regex CPPFLAGS="-I%{_includedir}/pcre"
@@ -62,6 +60,10 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Fri Mar 26 2010 Jaroslav Škarvada <jskarvad@redhat.com> - 2.6.1-1
+- New version: grep-2.6.1
+- Dropped sigsegv patch (integrated upstream)
+
 * Tue Mar 23 2010 Jaroslav Škarvada <jskarvad@redhat.com> - 2.6-1
 - New version: grep-2.6
 - Added sigsegv patch (after release patch from upstream)
