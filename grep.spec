@@ -2,7 +2,7 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.6.1
+Version: 2.6.3
 Release: 1%{?dist}
 License: GPLv3+
 Group: Applications/Text
@@ -37,8 +37,7 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %find_lang %name
 
 %check
-# TODO: fix tests
-make check ||:
+make check
 
 %clean
 rm -rf ${RPM_BUILD_ROOT}
@@ -60,6 +59,10 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Sun Apr 04 2010 Jaroslav Škarvada <jskarvad@redhat.com> - 2.6.3-1
+- New version: grep-2.6.3
+- make check is not silent now
+
 * Fri Mar 26 2010 Jaroslav Škarvada <jskarvad@redhat.com> - 2.6.1-1
 - New version: grep-2.6.1
 - Dropped sigsegv patch (integrated upstream)
