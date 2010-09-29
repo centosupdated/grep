@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.7
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
@@ -67,6 +67,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Wed Sep 29 2010 jkeating - 2.7-2
+- Rebuilt for gcc bug 634757
+
 * Tue Sep 21 2010 Jaroslav Škarvada <jskarvad@redhat.com> - 2.7-1
 - New version: grep-2.7
 - Removed patches (already in upstream): dfa-optimize-period,
