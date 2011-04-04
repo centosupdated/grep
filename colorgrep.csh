@@ -1,11 +1,8 @@
-#! /bin/csh -f
 
 # color-grep initialization
 
-set COLORS=/etc/GREP_COLORS
-
-if ( -e "$COLORS" ) then
-    set color_none=`sed -n '/^COLOR.*none/Ip' < $COLORS`
+if ( -r /etc/GREP_COLORS ) then
+    set color_none=`sed -n '/^COLOR.*none/Ip' < /etc/GREP_COLORS`
     if ( "$color_none" != '' ) then
         unset color_none
         exit
