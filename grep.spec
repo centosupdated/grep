@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.8
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
@@ -16,6 +16,8 @@ Requires(preun): /sbin/install-info
 BuildRoot: %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 BuildRequires: pcre-devel >= 3.9-10, texinfo, gettext
 BuildRequires: autoconf automake
+# dfa: don't overrun a malloc'd buffer for certain regexps (#713328)
+Patch0: grep-2.8-dfa-buffer-overrun-fix.patch
 
 %description
 The GNU versions of commonly used grep utilities. Grep searches through
@@ -26,6 +28,8 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 
 %prep
 %setup -q
+
+%patch0 -p1 -b .dfa-buffer-overrun-fix
 
 %build
 %configure --without-included-regex CPPFLAGS="-I%{_includedir}/pcre"
@@ -67,6 +71,11 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Mon Jun 20 2011 Jaroslav Škarvada <jskarvad@redhat.com> - 2.8-4
+- dfa: don't overrun a malloc'd buffer for certain regexps
+  (patch dfa-buffer-overrun-fix)
+  Resolves: rhbz#713328
+
 * Mon May 16 2011 Jaroslav Škarvada <jskarvad@redhat.com> - 2.8-3
 - Added coloring aliases to csh script as well
 
