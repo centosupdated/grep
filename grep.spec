@@ -3,13 +3,14 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.9
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
 Source1: colorgrep.sh
 Source2: colorgrep.csh
 Source3: GREP_COLORS
+Patch1: grep-2.9-gnulib-tests-rm-f.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -26,6 +27,7 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 
 %prep
 %setup -q
+%patch1 -p1 -b .gnulib-tests-rm-f
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -77,6 +79,10 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Mon Jul 11 2011 Jaroslav Škarvada <jskarvad@redhat.com> - 2.9-3
+- Use rm -f in gnulib-tests (gnulib-tests-rm-f patch)
+  Resolves: rhbz#716330
+
 * Mon Jul 04 2011 Jaroslav Škarvada <jskarvad@redhat.com> - 2.9-2
 - Fixed build failure on ppc - long double forced to double on ppc
 
