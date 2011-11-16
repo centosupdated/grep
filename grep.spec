@@ -2,8 +2,8 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.9
-Release: 3%{?dist}
+Version: 2.10
+Release: 1%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
@@ -79,6 +79,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Wed Nov 16 2011 Jaroslav Škarvada <jskarvad@redhat.com> - 2.10-1
+- New version
+
 * Mon Jul 11 2011 Jaroslav Škarvada <jskarvad@redhat.com> - 2.9-3
 - Use rm -f in gnulib-tests (gnulib-tests-rm-f patch)
   Resolves: rhbz#716330
