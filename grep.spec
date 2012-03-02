@@ -2,15 +2,15 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.10
-Release: 3%{?dist}
+Version: 2.11
+Release: 1%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
 Source1: colorgrep.sh
 Source2: colorgrep.csh
 Source3: GREP_COLORS
-Patch1: grep-2.9-gnulib-tests-rm-f.patch
+Patch1: grep-2.11-gnulib-tests-rm-f.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -79,6 +79,9 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Fri Mar  2 2012 Jaroslav Škarvada <jskarvad@redhat.com> - 2.11-1
+- New version
+
 * Fri Feb 10 2012 Petr Pisar <ppisar@redhat.com> - 2.10-3
 - Rebuild against PCRE 8.30
 
