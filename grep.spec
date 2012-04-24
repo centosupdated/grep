@@ -2,7 +2,7 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.11
+Version: 2.12
 Release: 1%{?dist}
 License: GPLv3+
 Group: Applications/Text
@@ -79,6 +79,10 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Apr 24 2012 Jaroslav Škarvada <jskarvad@redhat.com> - 2.12-1
+- New version
+  Resolves: rhbz#815705
+
 * Fri Mar  2 2012 Jaroslav Škarvada <jskarvad@redhat.com> - 2.11-1
 - New version
 
