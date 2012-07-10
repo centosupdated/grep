@@ -2,7 +2,7 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.12
+Version: 2.13
 Release: 1%{?dist}
 License: GPLv3+
 Group: Applications/Text
@@ -17,6 +17,8 @@ Requires(preun): /sbin/install-info
 BuildRoot: %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 BuildRequires: pcre-devel >= 3.9-10, texinfo, gettext
 BuildRequires: autoconf automake
+# https://fedorahosted.org/fpc/ticket/174
+Provides: bundled(gnulib)
 
 %description
 The GNU versions of commonly used grep utilities. Grep searches through
@@ -79,6 +81,14 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Jul 10 2012 Jaroslav Škarvada <jskarvad@redhat.com> - 2.13-1
+- New version
+  Resolves: rhbz#837749
+- Fixed -i option
+  Resolves: rhbz#828844
+- Added virtual provide and FPC ticket link for bundled gnulib
+  Resolves: rhbz#821759
+
 * Tue Apr 24 2012 Jaroslav Škarvada <jskarvad@redhat.com> - 2.12-1
 - New version
   Resolves: rhbz#815705
