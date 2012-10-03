@@ -85,6 +85,7 @@ fi
 %changelog
 * Wed Oct  3 2012 Jaroslav Škarvada <jskarvad@redhat.com> - 2.14-2
 - Fixed -R option placement
+  Resolves: rhbz#861937
 
 * Mon Aug 20 2012 Jaroslav Škarvada <jskarvad@redhat.com> - 2.14-1
 - New version
