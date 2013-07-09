@@ -3,15 +3,19 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.14
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
 Source1: colorgrep.sh
 Source2: colorgrep.csh
 Source3: GREP_COLORS
-Patch1: grep-2.11-gnulib-tests-rm-f.patch
+Patch1: grep-2.14-gnulib-tests-rm-f.patch
 Patch2: grep-2.14-man-fix-R.patch
+# upstream ticket 39444
+Patch3: grep-2.14-man-fix-gs.patch
+# upstream ticket 39445
+Patch4: grep-2.14-help-align.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -32,6 +36,8 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %setup -q
 %patch1 -p1 -b .gnulib-tests-rm-f
 %patch2 -p1 -b .man-fix-R
+%patch3 -p1 -b .man-fix-gs
+%patch4 -p1 -b .help-align
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -83,6 +89,11 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Jul  9 2013 Jaroslav Škarvada <jskarvad@redhat.com> - 2.14-4
+- Added group-separator, no-group-separator options decription
+- Aligned output of built-in help
+- Defuzzified gnulib-tests-rm-f patch
+
 * Thu Feb 14 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.14-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
 
