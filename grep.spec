@@ -2,20 +2,18 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.14
-Release: 5%{?dist}
+Version: 2.15
+Release: 1%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
 Source1: colorgrep.sh
 Source2: colorgrep.csh
 Source3: GREP_COLORS
-Patch1: grep-2.14-gnulib-tests-rm-f.patch
-Patch2: grep-2.14-man-fix-R.patch
 # upstream ticket 39444
-Patch3: grep-2.14-man-fix-gs.patch
+Patch0: grep-2.15-man-fix-gs.patch
 # upstream ticket 39445
-Patch4: grep-2.14-help-align.patch
+Patch1: grep-2.15-help-align.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -34,10 +32,8 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 
 %prep
 %setup -q
-%patch1 -p1 -b .gnulib-tests-rm-f
-%patch2 -p1 -b .man-fix-R
-%patch3 -p1 -b .man-fix-gs
-%patch4 -p1 -b .help-align
+%patch0 -p1 -b .man-fix-gs
+%patch1 -p1 -b .help-align
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -89,6 +85,15 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Oct 29 2013 Jaroslav Škarvada <jskarvad@redhat.com> - 2.15-1
+- New version
+  Resolves: rhbz#1023698
+- Fixed bogus date in the changelog
+- Dropped gnulib-tests-rm-f patch, rejected upstream and not
+  needed for Fedora build system
+- Dropped man-fix-R patch, upstreamed
+- De-fuzzified other patches
+
 * Sat Aug 03 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.14-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
 
@@ -191,7 +196,7 @@ fi
 - Added auto-color profile.d scripts (thanks to Ville Skyttä #600832)
 - Removed description macro from changelog
 
-* Tue May 06 2010 Jaroslav Škarvada <jskarvad@redhat.com> - 2.6.3-2
+* Thu May 06 2010 Jaroslav Škarvada <jskarvad@redhat.com> - 2.6.3-2
 - Added dfa-optimize-period patch (speedup for . patterns in UTF-8)
 - Added glibc-matcher-fallback patch (speedup for [a-z] patterns in UTF-8)
 - Added mmap-option-fix patch
