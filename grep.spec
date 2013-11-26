@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.15
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
@@ -85,6 +85,10 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Tue Nov 26 2013 Jaroslav Škarvada <jskarvad@redhat.com> - 2.15-2
+- Removed coloring restriction for interactive shells
+  Resolves: rhbz#1034631
+
 * Tue Oct 29 2013 Jaroslav Škarvada <jskarvad@redhat.com> - 2.15-1
 - New version
   Resolves: rhbz#1023698

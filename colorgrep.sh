@@ -1,8 +1,5 @@
 # color-grep initialization
 
-# Skip the rest for noninteractive shells.
-[ -z "$PS1" ] && return
-
 if [ -r /etc/GREP_COLORS ]; then
     grep -qi "^COLOR.*none" /etc/GREP_COLORS >/dev/null 2>/dev/null && return
 fi
