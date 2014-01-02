@@ -2,8 +2,8 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.15
-Release: 2%{?dist}
+Version: 2.16
+Release: 1%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
@@ -11,9 +11,9 @@ Source1: colorgrep.sh
 Source2: colorgrep.csh
 Source3: GREP_COLORS
 # upstream ticket 39444
-Patch0: grep-2.15-man-fix-gs.patch
+Patch0: grep-2.16-man-fix-gs.patch
 # upstream ticket 39445
-Patch1: grep-2.15-help-align.patch
+Patch1: grep-2.16-help-align.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -85,6 +85,11 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Thu Jan  2 2014 Jaroslav Škarvada <jskarvad@redhat.com> - 2.16-1
+- New version
+  Resolves: rhbz#1047813
+- De-fuzzified patches
+
 * Tue Nov 26 2013 Jaroslav Škarvada <jskarvad@redhat.com> - 2.15-2
 - Removed coloring restriction for interactive shells
   Resolves: rhbz#1034631
