@@ -1,5 +1,5 @@
 diff --git a/doc/grep.in.1 b/doc/grep.in.1
-index d91de8c..9e8d8d2 100644
+index 58a6c0e..3e6a8cf 100644
 --- a/doc/grep.in.1
 +++ b/doc/grep.in.1
 @@ -377,7 +377,7 @@ Print
@@ -47,10 +47,10 @@ index d91de8c..9e8d8d2 100644
  .TP
  .BR \-a ", " \-\^\-text
 diff --git a/src/main.c b/src/main.c
-index 44090be..7c1bd60 100644
+index bd20297..cc4ace3 100644
 --- a/src/main.c
 +++ b/src/main.c
-@@ -1621,6 +1621,8 @@ Context control:\n\
+@@ -1619,6 +1619,8 @@ Context control:\n\
  "));
        printf (_("\
    -NUM                      same as --context=NUM\n\
