@@ -46,11 +46,11 @@ index 58a6c0e..3e6a8cf 100644
  .SS "File and Directory Selection"
  .TP
  .BR \-a ", " \-\^\-text
-diff --git a/src/main.c b/src/main.c
-index 56ec6b3..9c0eaf2 100644
---- a/src/main.c
-+++ b/src/main.c
-@@ -1620,6 +1620,8 @@ Context control:\n\
+diff --git a/src/grep.c b/src/grep.c
+index ec955d8..7e07f06 100644
+--- a/src/grep.c
++++ b/src/grep.c
+@@ -1606,6 +1606,8 @@ Context control:\n\
  "));
        printf (_("\
    -NUM                      same as --context=NUM\n\
