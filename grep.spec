@@ -2,7 +2,7 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.19
+Version: 2.20
 Release: 1%{?dist}
 License: GPLv3+
 Group: Applications/Text
@@ -11,9 +11,9 @@ Source1: colorgrep.sh
 Source2: colorgrep.csh
 Source3: GREP_COLORS
 # upstream ticket 39444
-Patch0: grep-2.19-man-fix-gs.patch
+Patch0: grep-2.20-man-fix-gs.patch
 # upstream ticket 39445
-Patch1: grep-2.19-help-align.patch
+Patch1: grep-2.20-help-align.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -85,6 +85,11 @@ fi
 %{_mandir}/*/*
 
 %changelog
+* Wed Jun  4 2014 Jaroslav Škarvada <jskarvad@redhat.com> - 2.20-1
+- New version
+  Resolves: rhbz#1104508
+- De-fuzzified patches
+
 * Fri May 23 2014 Jaroslav Škarvada <jskarvad@redhat.com> - 2.19-1
 - New version
   Resolves: rhbz#1100653
