@@ -88,7 +88,7 @@ fi
 
 %changelog
 * Sat Jul 12 2014 Tom Callaway <spot@fedoraproject.org> - 2.20-3
-- fix license handling
+- fix license handling .
 
 * Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.20-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
