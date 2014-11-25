@@ -1,8 +1,8 @@
 diff --git a/src/grep.c b/src/grep.c
-index 0fcc272..2208a4e 100644
+index e3461a7..50a9868 100644
 --- a/src/grep.c
 +++ b/src/grep.c
-@@ -1579,16 +1579,19 @@ Output control:\n\
+@@ -1757,17 +1757,20 @@ Output control:\n\
    -D, --devices=ACTION      how to handle devices, FIFOs and sockets;\n\
                              ACTION is 'read' or 'skip'\n\
    -r, --recursive           like --directories=recurse\n\
@@ -12,11 +12,12 @@ index 0fcc272..2208a4e 100644
  "));
        printf (_("\
 -      --include=FILE_PATTERN  search only files that match FILE_PATTERN\n\
--      --exclude=FILE_PATTERN  skip files and directories matching FILE_PATTERN\n\
+-      --exclude=FILE_PATTERN  skip files and directories matching\
 +      --include=FILE_PATTERN\n\
 +                            search only files that match FILE_PATTERN\n\
 +      --exclude=FILE_PATTERN\n\
-+                            skip files and directories matching FILE_PATTERN\n\
++                            skip files and directories matching\
+  FILE_PATTERN\n\
        --exclude-from=FILE   skip files matching any file pattern from FILE\n\
 -      --exclude-dir=PATTERN  directories that match PATTERN will be skipped.\n\
 +      --exclude-dir=PATTERN directories that match PATTERN will be skipped.\n\
