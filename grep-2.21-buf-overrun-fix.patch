@@ -90,6 +90,20 @@ index e40a070..9ecafe7 100644
    long-line-vs-2GiB-read			\
    match-lines					\
    max-count-overread				\
+@@ -2030,6 +2031,13 @@
+ 	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+ 	--log-file $$b.log --trs-file $$b.trs \
+ 	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
++	"$$tst" $(AM_TESTS_FD_REDIRECT)
++kwset-abuse.log: kwset-abuse
++	@p='kwset-abuse'; \
++	b='kwset-abuse'; \
++	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
++	--log-file $$b.log --trs-file $$b.trs \
++	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+ 	"$$tst" $(AM_TESTS_FD_REDIRECT)
+ long-line-vs-2GiB-read.log: long-line-vs-2GiB-read
+ 	@p='long-line-vs-2GiB-read'; \
 diff --git a/tests/kwset-abuse b/tests/kwset-abuse
 new file mode 100755
 index 0000000..6d8ec0c

@@ -39,6 +39,8 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %patch1 -p1 -b .help-align
 %patch2 -p1 -b .buf-overrun-fix
 
+chmod 755 tests/kwset-abuse
+
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
 
