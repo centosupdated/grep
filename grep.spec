@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.21
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
@@ -15,6 +15,8 @@ Source4: grepconf.sh
 Patch0: grep-2.21-man-fix-gs.patch
 # upstream ticket 39445
 Patch1: grep-2.21-help-align.patch
+# fix buffer overrun for grep -F, rhbz#1183653
+Patch2: grep-2.21-buf-overrun-fix.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -35,6 +37,7 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %setup -q
 %patch0 -p1 -b .man-fix-gs
 %patch1 -p1 -b .help-align
+%patch2 -p1 -b .buf-overrun-fix
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -90,6 +93,10 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Tue Jan 20 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 2.21-3
+- Fixed buffer overrun for grep -F
+  Resolves: rhbz#1183653
+
 * Tue Dec  9 2014 Jaroslav Škarvada <jskarvad@redhat.com> - 2.21-2
 - Disable silent rules to make the build process more verbose
 
