@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.21
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
@@ -95,6 +95,10 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Sat Feb 21 2015 Till Maas <opensource@till.name> - 2.21-4
+- Rebuilt for Fedora 23 Change
+  https://fedoraproject.org/wiki/Changes/Harden_all_packages_with_position-independent_code
+
 * Tue Jan 20 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 2.21-3
 - Fixed buffer overrun for grep -F
   Resolves: rhbz#1183653
