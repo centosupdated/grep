@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.21
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
@@ -17,6 +17,9 @@ Patch0: grep-2.21-man-fix-gs.patch
 Patch1: grep-2.21-help-align.patch
 # fix buffer overrun for grep -F, rhbz#1183653
 Patch2: grep-2.21-buf-overrun-fix.patch
+# backported from upstream
+# http://git.savannah.gnu.org/cgit/grep.git/commit/?id=c8b9364d5900a40809827aee6cc53705073278f6
+Patch3: grep-2.21-recurse-behaviour-change-doc.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -38,6 +41,7 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %patch0 -p1 -b .man-fix-gs
 %patch1 -p1 -b .help-align
 %patch2 -p1 -b .buf-overrun-fix
+%patch3 -p1 -b .recurse-behaviour-change-doc
 
 chmod 755 tests/kwset-abuse
 
@@ -95,6 +99,10 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Tue Apr  7 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 2.21-5
+- Documented change in behaviour of recurse option
+  Resolves: rhbz#1178305
+
 * Sat Feb 21 2015 Till Maas <opensource@till.name> - 2.21-4
 - Rebuilt for Fedora 23 Change
   https://fedoraproject.org/wiki/Changes/Harden_all_packages_with_position-independent_code
