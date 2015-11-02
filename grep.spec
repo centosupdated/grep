@@ -2,8 +2,8 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.21
-Release: 7%{?dist}
+Version: 2.22
+Release: 1%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -14,16 +14,9 @@ Source2: colorgrep.csh
 Source3: GREP_COLORS
 Source4: grepconf.sh
 # upstream ticket 39444
-Patch0: grep-2.21-man-fix-gs.patch
+Patch0: grep-2.22-man-fix-gs.patch
 # upstream ticket 39445
-Patch1: grep-2.21-help-align.patch
-# fix buffer overrun for grep -F, rhbz#1183653
-Patch2: grep-2.21-buf-overrun-fix.patch
-# backported from upstream
-# http://git.savannah.gnu.org/cgit/grep.git/commit/?id=c8b9364d5900a40809827aee6cc53705073278f6
-Patch3: grep-2.21-recurse-behaviour-change-doc.patch
-# http://www.mail-archive.com/bug-gnulib%40gnu.org/msg31638.html
-Patch4: grep-2.21-gnulib.patch
+Patch1: grep-2.22-help-align.patch
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 
@@ -43,9 +36,6 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %setup -q
 %patch0 -p1 -b .man-fix-gs
 %patch1 -p1 -b .help-align
-%patch2 -p1 -b .buf-overrun-fix
-%patch3 -p1 -b .recurse-behaviour-change-doc
-%patch4 -p1 -b .gnulib
 
 chmod 755 tests/kwset-abuse
 
@@ -82,7 +72,7 @@ make check
 
 %preun
 if [ $1 = 0 ]; then
-	/sbin/install-info --quiet --info-dir=%{_infodir} --delete %{_infodir}/grep.info.gz || :
+  /sbin/install-info --quiet --info-dir=%{_infodir} --delete %{_infodir}/grep.info.gz || :
 fi
 
 %files -f %{name}.lang
@@ -98,6 +88,13 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Mon Nov  2 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-1
+- New version
+  Resolves: rhbz#1277113
+- Dropped buf-overrun-fix, recurse-behaviour-change-doc, gnulib
+  patches (all upstreamed)
+- Minor spec cleanup to be consistent with whitespaces
+
 * Sun Aug  2 2015 Peter Robinson <pbrobinson@fedoraproject.org> 2.21-7
 - Minor spec cleanups and modifications
 - Drop Changelog, details in NEWS
