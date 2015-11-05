@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.22
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -17,7 +17,7 @@ Source4: grepconf.sh
 Patch0: grep-2.22-man-fix-gs.patch
 # upstream ticket 39445
 Patch1: grep-2.22-help-align.patch
-Patch2: grep-2.22-disable-long-pattern-perf-test.patch
+Patch2: grep-2.22-disable-performance-related-tests.patch
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 
@@ -37,7 +37,11 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %setup -q
 %patch0 -p1 -b .man-fix-gs
 %patch1 -p1 -b .help-align
-%patch2 -p1 -b .disable-long-pattern-perf-test
+# Backported from upstream, mb-non-UTF8-performance and long-pattern-perf tests
+# marked as expensive and not run by default. The result is decided according
+# to measured runtime, which doesn't work reliable on the builders with
+# variable load.
+%patch2 -p1 -b .disable-performance-related-tests
 
 chmod 755 tests/kwset-abuse
 
@@ -90,6 +94,13 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Thu Nov  5 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-2
+- Disabled performance related tests
+  (by disable-performance-related-tests patch), patch backported from upstream
+- Dropped disable-long-pattern-perf-test patch (not needed, covered by
+  previous patch)
+  Resolves: rhbz#1278428
+
 * Mon Nov  2 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-1
 - New version
   Resolves: rhbz#1277113
