@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.22
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -18,6 +18,8 @@ Patch0: grep-2.22-man-fix-gs.patch
 # upstream ticket 39445
 Patch1: grep-2.22-help-align.patch
 Patch2: grep-2.22-disable-performance-related-tests.patch
+# backported from upstream, upstream bug#22028
+Patch3: grep-2.22-Pc-consistent-results.patch
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 
@@ -42,6 +44,7 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 # to measured runtime, which doesn't work reliable on the builders with
 # variable load.
 %patch2 -p1 -b .disable-performance-related-tests
+%patch3 -p1 -b .Pc-consistent-results
 
 chmod 755 tests/kwset-abuse
 
@@ -94,6 +97,10 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Tue Dec  1 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-3
+- Fixed grep to be consistent in 'grep -Pc' and 'grep -P | wc -l'
+  Resolves: rhbz#1269014
+
 * Thu Nov  5 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-2
 - Disabled performance related tests
   (by disable-performance-related-tests patch), patch backported from upstream
