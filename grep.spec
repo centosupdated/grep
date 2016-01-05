@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.22
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -20,6 +20,7 @@ Patch1: grep-2.22-help-align.patch
 Patch2: grep-2.22-disable-performance-related-tests.patch
 # backported from upstream, upstream bug#22028
 Patch3: grep-2.22-Pc-consistent-results.patch
+Patch4: grep-2.22-better-encoding-errors-handling.patch
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 
@@ -45,8 +46,9 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 # variable load.
 %patch2 -p1 -b .disable-performance-related-tests
 %patch3 -p1 -b .Pc-consistent-results
+%patch4 -p1 -b .better-encoding-errors-handling
 
-chmod 755 tests/kwset-abuse
+chmod 755 tests/encoding-error
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -97,6 +99,11 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Tue Jan  5 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-4
+- Improved encoding errors handling (by better-encoding-errors-handling patch)
+  Resolves: rhbz#1219141
+- kwset-abuse test no longer needs to be explicitly set executable
+
 * Tue Dec  1 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-3
 - Fixed grep to be consistent in 'grep -Pc' and 'grep -P | wc -l'
   Resolves: rhbz#1269014
