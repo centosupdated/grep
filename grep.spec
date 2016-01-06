@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.22
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -17,10 +17,15 @@ Source4: grepconf.sh
 Patch0: grep-2.22-man-fix-gs.patch
 # upstream ticket 39445
 Patch1: grep-2.22-help-align.patch
+# Backported from upstream, mb-non-UTF8-performance and long-pattern-perf tests
+# marked as expensive and not run by default. The result is decided according
+# to measured runtime, which doesn't work reliable on the builders with
+# variable load.
 Patch2: grep-2.22-disable-performance-related-tests.patch
+# backported from upstream
+Patch3: grep-2.22-better-encoding-errors-handling.patch
 # backported from upstream, upstream bug#22028
-Patch3: grep-2.22-Pc-consistent-results.patch
-Patch4: grep-2.22-better-encoding-errors-handling.patch
+Patch4: grep-2.22-Pc-consistent-results.patch
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 
@@ -40,15 +45,12 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %setup -q
 %patch0 -p1 -b .man-fix-gs
 %patch1 -p1 -b .help-align
-# Backported from upstream, mb-non-UTF8-performance and long-pattern-perf tests
-# marked as expensive and not run by default. The result is decided according
-# to measured runtime, which doesn't work reliable on the builders with
-# variable load.
 %patch2 -p1 -b .disable-performance-related-tests
-%patch3 -p1 -b .Pc-consistent-results
-%patch4 -p1 -b .better-encoding-errors-handling
+%patch3 -p1 -b .better-encoding-errors-handling
+%patch4 -p1 -b .Pc-consistent-results
 
 chmod 755 tests/encoding-error
+chmod 755 tests/pcre-count
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -99,6 +101,11 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Wed Jan  6 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-5
+- Used latest upstream patch for bug 1269014 to fix regression,
+  fixed order of patches
+  Resolves: rhbz#1269014
+
 * Tue Jan  5 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-4
 - Improved encoding errors handling (by better-encoding-errors-handling patch)
   Resolves: rhbz#1219141

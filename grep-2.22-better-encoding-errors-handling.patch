@@ -31,7 +31,7 @@ index e3495bb..41f4fa5 100644
  
  If @var{type} is @samp{text},
 diff --git a/src/grep.c b/src/grep.c
-index 9ae6af8..eac540a 100644
+index 2748fd3..eac540a 100644
 --- a/src/grep.c
 +++ b/src/grep.c
 @@ -377,7 +377,6 @@ bool match_icase;
@@ -454,18 +454,22 @@ index 9ae6af8..eac540a 100644
        lastnl = bufbeg;
        if (lastout)
          lastout = bufbeg;
-@@ -1418,11 +1444,6 @@ grep (int fd, struct stat const *st)
-       if (beg != lastout)
-         lastout = 0;
+@@ -1415,13 +1441,8 @@ grep (int fd, struct stat const *st)
+         }
  
--      /* If the file's textbin has not been determined yet, assume
--         it's text if has found any matched line already.  */
--      if (textbin == TEXTBIN_UNKNOWN && nlines)
--        textbin = TEXTBIN_TEXT;
--
+       /* Detect whether leading context is adjacent to previous output.  */
+-      if (lastout)
+-        {
+-          if (textbin == TEXTBIN_UNKNOWN)
+-            textbin = TEXTBIN_TEXT;
+-          if (beg != lastout)
+-            lastout = 0;
+-        }
++      if (beg != lastout)
++        lastout = 0;
+ 
        /* Handle some details and read more data to scan.  */
        save = residue + lim - beg;
-       if (out_byte)
 @@ -1434,22 +1455,6 @@ grep (int fd, struct stat const *st)
            suppressible_error (filename, errno);
            goto finish_grep;
