@@ -17,7 +17,7 @@ Source4: grepconf.sh
 Patch0: grep-2.22-man-fix-gs.patch
 # upstream ticket 39445
 Patch1: grep-2.22-help-align.patch
-# Backported from upstream, mb-non-UTF8-performance and long-pattern-perf tests
+# backported from upstream, mb-non-UTF8-performance and long-pattern-perf tests
 # marked as expensive and not run by default. The result is decided according
 # to measured runtime, which doesn't work reliable on the builders with
 # variable load.
