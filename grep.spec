@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.22
-Release: 5%{?dist}
+Release: 6%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -26,6 +26,8 @@ Patch2: grep-2.22-disable-performance-related-tests.patch
 Patch3: grep-2.22-better-encoding-errors-handling.patch
 # backported from upstream, upstream bug#22028
 Patch4: grep-2.22-Pc-consistent-results.patch
+# backported from upstream, upstream bug#22350
+Patch5: grep-2.22-test-pcre-count-fix.patch
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 
@@ -48,6 +50,7 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %patch2 -p1 -b .disable-performance-related-tests
 %patch3 -p1 -b .better-encoding-errors-handling
 %patch4 -p1 -b .Pc-consistent-results
+%patch5 -p1 -b .test-pcre-count-fix
 
 chmod 755 tests/encoding-error
 chmod 755 tests/pcre-count
@@ -101,6 +104,11 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Tue Jan 12 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-6
+- Fixed pcre-count test on secondary architectures
+  (byt test-pcre-count-fix patch)
+  Resolves: rhbz#1296842
+
 * Wed Jan  6 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-5
 - Used latest upstream patch for bug 1269014 to fix regression,
   fixed order of patches
