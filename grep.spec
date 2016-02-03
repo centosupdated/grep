@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.22
-Release: 6%{?dist}
+Release: 7%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -104,6 +104,9 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Wed Feb 03 2016 Fedora Release Engineering <releng@fedoraproject.org> - 2.22-7
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
+
 * Tue Jan 12 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.22-6
 - Fixed pcre-count test on secondary architectures
   (byt test-pcre-count-fix patch)
