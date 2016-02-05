@@ -2,8 +2,8 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.22
-Release: 7%{?dist}
+Version: 2.23
+Release: 1%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -17,17 +17,6 @@ Source4: grepconf.sh
 Patch0: grep-2.22-man-fix-gs.patch
 # upstream ticket 39445
 Patch1: grep-2.22-help-align.patch
-# backported from upstream, mb-non-UTF8-performance and long-pattern-perf tests
-# marked as expensive and not run by default. The result is decided according
-# to measured runtime, which doesn't work reliable on the builders with
-# variable load.
-Patch2: grep-2.22-disable-performance-related-tests.patch
-# backported from upstream
-Patch3: grep-2.22-better-encoding-errors-handling.patch
-# backported from upstream, upstream bug#22028
-Patch4: grep-2.22-Pc-consistent-results.patch
-# backported from upstream, upstream bug#22350
-Patch5: grep-2.22-test-pcre-count-fix.patch
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 
@@ -47,13 +36,6 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %setup -q
 %patch0 -p1 -b .man-fix-gs
 %patch1 -p1 -b .help-align
-%patch2 -p1 -b .disable-performance-related-tests
-%patch3 -p1 -b .better-encoding-errors-handling
-%patch4 -p1 -b .Pc-consistent-results
-%patch5 -p1 -b .test-pcre-count-fix
-
-chmod 755 tests/encoding-error
-chmod 755 tests/pcre-count
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -104,6 +86,13 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Fri Feb  5 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.23-1
+- New version
+  Resolves: rhbz#1305035
+- Dropped disable-performance-related-tests, better-encoding-errors-handling,
+  Pc-consistent-results, and test-pcre-count-fix patches (all upstreamed)
+- De-fuzzified man-fx-gs, and help-align patches
+
 * Wed Feb 03 2016 Fedora Release Engineering <releng@fedoraproject.org> - 2.22-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
 
