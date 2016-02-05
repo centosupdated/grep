@@ -14,9 +14,9 @@ Source2: colorgrep.csh
 Source3: GREP_COLORS
 Source4: grepconf.sh
 # upstream ticket 39444
-Patch0: grep-2.22-man-fix-gs.patch
+Patch0: grep-2.23-man-fix-gs.patch
 # upstream ticket 39445
-Patch1: grep-2.22-help-align.patch
+Patch1: grep-2.23-help-align.patch
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 
