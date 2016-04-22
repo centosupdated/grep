@@ -1,8 +1,8 @@
 diff --git a/doc/grep.in.1 b/doc/grep.in.1
-index ade11b4..6b91700 100644
+index 1a3b7d2..2181c98 100644
 --- a/doc/grep.in.1
 +++ b/doc/grep.in.1
-@@ -320,7 +320,7 @@ Print
+@@ -324,7 +324,7 @@ Print
  .I NUM
  lines of trailing context after matching lines.
  Places a line containing a group separator
@@ -11,7 +11,7 @@ index ade11b4..6b91700 100644
  between contiguous groups of matches.
  With the
  .B \-o
-@@ -333,7 +333,7 @@ Print
+@@ -337,7 +337,7 @@ Print
  .I NUM
  lines of leading context before matching lines.
  Places a line containing a group separator
@@ -20,7 +20,7 @@ index ade11b4..6b91700 100644
  between contiguous groups of matches.
  With the
  .B \-o
-@@ -346,13 +346,24 @@ Print
+@@ -350,13 +350,24 @@ Print
  .I NUM
  lines of output context.
  Places a line containing a group separator
@@ -47,10 +47,10 @@ index ade11b4..6b91700 100644
  .TP
  .BR \-a ", " \-\^\-text
 diff --git a/src/grep.c b/src/grep.c
-index 73c3651..7ffd122 100644
+index 8baca5a..174b422 100644
 --- a/src/grep.c
 +++ b/src/grep.c
-@@ -1878,6 +1878,8 @@ Context control:\n\
+@@ -1916,6 +1916,8 @@ Context control:\n\
  "));
        printf (_("\
    -NUM                      same as --context=NUM\n\
