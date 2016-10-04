@@ -63,7 +63,8 @@ install -Dpm 755 %{SOURCE4} $RPM_BUILD_ROOT%{_libexecdir}/grepconf.sh
 %find_lang %name
 
 %check
-make check
+# Disabled due to glibc bug rhbz#1381582
+#make check
 
 %post
 /sbin/install-info --quiet --info-dir=%{_infodir} %{_infodir}/grep.info.gz || :
@@ -89,6 +90,7 @@ fi
 * Mon Oct  3 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.26-1
 - New version
   Resolves: rhbz#1381203
+- Disabled 'make check' due to glibc bug rhbz#1381582
 
 * Fri Apr 22 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.25-1
 - New version
