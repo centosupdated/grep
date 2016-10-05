@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.26
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -63,8 +63,7 @@ install -Dpm 755 %{SOURCE4} $RPM_BUILD_ROOT%{_libexecdir}/grepconf.sh
 %find_lang %name
 
 %check
-# Disabled due to glibc bug rhbz#1381582
-#make check
+make check
 
 %post
 /sbin/install-info --quiet --info-dir=%{_infodir} %{_infodir}/grep.info.gz || :
@@ -87,6 +86,9 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Wed Oct  5 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.26-2
+- Re-enabled 'make check', glibc seems fixed
+
 * Mon Oct  3 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.26-1
 - New version
   Resolves: rhbz#1381203
