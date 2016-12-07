@@ -47,10 +47,10 @@ index 05f3382..f83750c 100644
  .TP
  .BR \-a ", " \-\^\-text
 diff --git a/src/grep.c b/src/grep.c
-index 3b85561..e85d52e 100644
+index 4538f22..d567fcb 100644
 --- a/src/grep.c
 +++ b/src/grep.c
-@@ -1978,6 +1978,8 @@ Context control:\n\
+@@ -2020,6 +2020,8 @@ Context control:\n\
  "));
        printf (_("\
    -NUM                      same as --context=NUM\n\

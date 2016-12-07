@@ -2,8 +2,8 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.26
-Release: 2%{?dist}
+Version: 2.27
+Release: 1%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -14,9 +14,9 @@ Source2: colorgrep.csh
 Source3: GREP_COLORS
 Source4: grepconf.sh
 # upstream ticket 39444
-Patch0: grep-2.26-man-fix-gs.patch
+Patch0: grep-2.27-man-fix-gs.patch
 # upstream ticket 39445
-Patch1: grep-2.26-help-align.patch
+Patch1: grep-2.27-help-align.patch
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 
@@ -86,6 +86,11 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Wed Dec  7 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.27-1
+- New version
+  Resolves: rhbz#1402379
+- De-fuzzified patches
+
 * Wed Oct  5 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 2.26-2
 - Re-enabled 'make check', glibc seems fixed
 

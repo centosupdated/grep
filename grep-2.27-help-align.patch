@@ -1,8 +1,8 @@
 diff --git a/src/grep.c b/src/grep.c
-index e85d52e..6154a72 100644
+index d567fcb..c4ffad2 100644
 --- a/src/grep.c
 +++ b/src/grep.c
-@@ -1954,17 +1954,20 @@ Output control:\n\
+@@ -1996,17 +1996,20 @@ Output control:\n\
    -D, --devices=ACTION      how to handle devices, FIFOs and sockets;\n\
                              ACTION is 'read' or 'skip'\n\
    -r, --recursive           like --directories=recurse\n\
