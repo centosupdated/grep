@@ -2,7 +2,7 @@
 
 Summary: Pattern matching utilities
 Name: grep
-Version: 2.28
+Version: 3.0
 Release: 1%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
@@ -86,6 +86,10 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Fri Feb 10 2017 Jaroslav Škarvada <jskarvad@redhat.com> - 3.0-1
+- New version
+  Resolves: rhbz#1421129
+
 * Wed Feb  8 2017 Jaroslav Škarvada <jskarvad@redhat.com> - 2.28-1
 - New version
   Resolves: rhbz#1419921
