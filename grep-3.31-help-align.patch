@@ -1,8 +1,8 @@
 diff --git a/src/grep.c b/src/grep.c
-index 8c2054b..ba67e8b 100644
+index a2de03d..fd1b3a9 100644
 --- a/src/grep.c
 +++ b/src/grep.c
-@@ -1979,17 +1979,20 @@ Output control:\n\
+@@ -1962,17 +1962,20 @@ Output control:\n\
    -D, --devices=ACTION      how to handle devices, FIFOs and sockets;\n\
                              ACTION is 'read' or 'skip'\n\
    -r, --recursive           like --directories=recurse\n\
@@ -23,8 +23,8 @@ index 8c2054b..ba67e8b 100644
 +      --exclude-dir=PATTERN directories that match PATTERN will be skipped.\n\
  "));
        printf (_("\
--  -L, --files-without-match  print only names of FILEs containing no match\n\
-+  -L, --files-without-match print only names of FILEs containing no match\n\
-   -l, --files-with-matches  print only names of FILEs containing matches\n\
-   -c, --count               print only a count of matching lines per FILE\n\
+-  -L, --files-without-match  print only names of FILEs with no selected lines\n\
++  -L, --files-without-match print only names of FILEs with no selected lines\n\
+   -l, --files-with-matches  print only names of FILEs with selected lines\n\
+   -c, --count               print only a count of selected lines per FILE\n\
    -T, --initial-tab         make tabs line up (if needed)\n\
