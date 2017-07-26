@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 3.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -86,6 +86,9 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 3.1-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
+
 * Mon Jul  3 2017 Jaroslav Škarvada <jskarvad@redhat.com> - 3.1-1
 - New version
   Related: rhbz#1421129
