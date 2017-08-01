@@ -3,7 +3,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 2.20
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: ftp://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
@@ -23,6 +23,9 @@ Patch3: grep-2.20-man-fixed-regexp-option.patch
 Patch4: grep-2.20-pcre-backported-fixes.patch
 # rhbz#1194315
 Patch5: grep-2.20-CVE-2015-1345.patch
+Patch6: grep-2.20-egrep-fgrep-symlinks.patch
+# rhbz#1413029, backported from upstream
+Patch7: grep-2.20-long-pattern-speedup.patch
 URL: http://www.gnu.org/software/grep/
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
@@ -47,6 +50,8 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %patch3 -p1 -b .man-fixed-rexexp-option
 %patch4 -p1 -b .pcre-backported-fixes
 %patch5 -p1 -b .CVE-2015-1345
+%patch6 -p1 -b .egrep-fgrep-symlinks
+%patch7 -p1 -b .long-pattern-speedup
 
 chmod 755 tests/word-multibyte
 chmod 755 tests/pcre-invalid-utf8-input
@@ -105,6 +110,13 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Fri Mar 24 2017 Jaroslav Škarvada <jskarvad@redhat.com> - 2.20-3
+- Speedup DFA for long patterns and fixed begline/endline matching
+  Resolves: rhbz#1413029
+- Added support for GREP_LEGACY_EGREP_FGREP_PS environmental variable which
+  controls how egrep, fgrep show in ps output
+  Resolves: rhbz#1297441
+
 * Wed Apr 29 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 2.20-2
 - Fixed invalid UTF-8 byte sequence error in PCRE mode
   (by pcre-backported-fixes patch)
