@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 3.1
-Release: 5%{?dist}
+Release: 6%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 Group: Applications/Text
@@ -15,8 +15,6 @@ Source4: grepconf.sh
 Patch0: grep-3.31-man-fix-gs.patch
 # upstream ticket 39445
 Patch1: grep-3.31-help-align.patch
-Requires(post): /sbin/install-info
-Requires(preun): /sbin/install-info
 
 BuildRequires: pcre-devel >= 3.9-10, texinfo, gettext
 BuildRequires: autoconf automake
@@ -67,14 +65,6 @@ install -Dpm 755 %{SOURCE4} $RPM_BUILD_ROOT%{_libexecdir}/grepconf.sh
 %check
 make check
 
-%post
-/sbin/install-info --quiet --info-dir=%{_infodir} %{_infodir}/grep.info.gz || :
-
-%preun
-if [ $1 = 0 ]; then
-  /sbin/install-info --quiet --info-dir=%{_infodir} --delete %{_infodir}/grep.info.gz || :
-fi
-
 %files -f %{name}.lang
 %doc AUTHORS THANKS TODO NEWS README
 %{!?_licensedir:%global license %%doc}
@@ -88,6 +78,9 @@ fi
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Tue Jun 19 2018 Jaroslav Škarvada <jskarvad@redhat.com> - 3.1-6
+- Dropped install-info
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 3.1-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
