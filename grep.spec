@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 3.1
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 
@@ -14,6 +14,7 @@ Source4: grepconf.sh
 Patch0: grep-3.31-man-fix-gs.patch
 # upstream ticket 39445
 Patch1: grep-3.31-help-align.patch
+Patch2: grep-3.1-glibc-2.28-fix.patch
 
 BuildRequires: gcc
 BuildRequires: pcre-devel >= 3.9-10, texinfo, gettext
@@ -36,6 +37,7 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %setup -q
 %patch0 -p1 -b .man-fix-gs
 %patch1 -p1 -b .help-align
+%patch2 -p1 -b .glibc-2.28-fix
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -78,6 +80,10 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Thu Aug  9 2018 Jaroslav Škarvada <jskarvad@redhat.com> - 3.1-8
+- Fixed FTBFS with glibc-2.28
+  Resolves: rhbz#1604263
+
 * Fri Jul 13 2018 Fedora Release Engineering <releng@fedoraproject.org> - 3.1-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
 
