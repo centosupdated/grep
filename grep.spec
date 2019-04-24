@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 3.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 
@@ -78,6 +78,9 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Wed Apr 24 2019 Björn Esser <besser82@fedoraproject.org> - 3.3-2
+- Remove hardcoded gzip suffix from GNU info pages
+
 * Wed Apr 10 2019 Jaroslav Škarvada <jskarvad@redhat.com> - 3.3-1
 - New version
   Resolves: rhbz#1698044
