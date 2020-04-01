@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
-Version: 3.3
-Release: 4%{?dist}
+Version: 3.4
+Release: 1%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 
@@ -11,13 +11,14 @@ Source2: colorgrep.csh
 Source3: GREP_COLORS
 Source4: grepconf.sh
 # upstream ticket 39444
-Patch0: grep-3.33-man-fix-gs.patch
+Patch0: grep-3.4-man-fix-gs.patch
 # upstream ticket 39445
-Patch1: grep-3.33-help-align.patch
+Patch1: grep-3.4-help-align.patch
 
 BuildRequires: gcc
 BuildRequires: pcre-devel >= 3.9-10, texinfo, gettext
-BuildRequires: autoconf automake
+BuildRequires: autoconf automake glibc-all-langpacks
+BuildRequires: perl-FileHandle
 # https://fedorahosted.org/fpc/ticket/174
 Provides: bundled(gnulib)
 # for backward compatibility (rhbz#1540485)
@@ -78,6 +79,12 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Wed Apr  1 2020 Jaroslav Škarvada <jskarvad@redhat.com> - 3.4-1
+- New version
+  Resolves: rhbz#1818417
+- Added all glibc langpacks to allow more locale sensitive tests to run
+- Added perl-FileHandle requirement for the filename-lineno.pl test
+
 * Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 3.3-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
 
