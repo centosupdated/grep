@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 3.4
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 
@@ -14,6 +14,8 @@ Source4: grepconf.sh
 Patch0: grep-3.4-man-fix-gs.patch
 # upstream ticket 39445
 Patch1: grep-3.4-help-align.patch
+# upstream ticket 28105
+Patch2: 0001-Revert-L-exit-status-change-introduced-in-grep-3.2.patch
 
 BuildRequires: gcc
 BuildRequires: pcre-devel >= 3.9-10, texinfo, gettext
@@ -37,6 +39,7 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %setup -q
 %patch0 -p1 -b .man-fix-gs
 %patch1 -p1 -b .help-align
+%patch2 -p1 -b .zgrep-fix
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -79,6 +82,10 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Wed Aug 26 2020 Adam Williamson <awilliam@redhat.com> - 3.4-5
+- Backport fix for upstream #28105 to fix zgrep
+  Resolves: rhbz#1872913
+
 * Sat Aug 01 2020 Fedora Release Engineering <releng@fedoraproject.org> - 3.4-4
 - Second attempt - Rebuilt for
   https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
