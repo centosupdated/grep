@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
-Version: 3.4
-Release: 5%{?dist}
+Version: 3.5
+Release: 1%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
 
@@ -11,16 +11,9 @@ Source2: colorgrep.csh
 Source3: GREP_COLORS
 Source4: grepconf.sh
 # upstream ticket 39444
-Patch0: grep-3.4-man-fix-gs.patch
+Patch0: grep-3.5-man-fix-gs.patch
 # upstream ticket 39445
-Patch1: grep-3.4-help-align.patch
-# upstream ticket 28105
-Patch2: 0001-Revert-L-exit-status-change-introduced-in-grep-3.2.patch
-# https://lists.gnu.org/archive/html/bug-gnulib/2020-08/msg00220.html
-# https://lists.gnu.org/archive/html/bug-gnulib/2020-08/msg00225.html
-# removes some tests that fail on armv7hl, by Paul Eggert
-# re-diffed to apply to 3.4
-Patch3: 0001-perror-strerror_r-remove-unportable-tests.patch
+Patch1: grep-3.5-help-align.patch
 
 BuildRequires: gcc
 BuildRequires: pcre-devel >= 3.9-10, texinfo, gettext
@@ -44,8 +37,6 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %setup -q
 %patch0 -p1 -b .man-fix-gs
 %patch1 -p1 -b .help-align
-%patch2 -p1 -b .zgrep-fix
-%patch3 -p1 -b .remove-broken-tests
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -88,6 +79,10 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Wed Sep 30 2020 Jaroslav Škarvada <jskarvad@redhat.com> - 3.5-1
+- New version
+  Resolves: rhbz#1883086
+
 * Wed Aug 26 2020 Adam Williamson <awilliam@redhat.com> - 3.4-5
 - Backport fix for upstream #28105 to fix zgrep
   Resolves: rhbz#1872913
