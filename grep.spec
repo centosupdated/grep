@@ -1,6 +1,6 @@
 Summary: Pattern matching utilities
 Name: grep
-Version: 3.5
+Version: 3.6
 Release: 1%{?dist}
 License: GPLv3+
 URL: http://www.gnu.org/software/grep/
@@ -79,6 +79,10 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Mon Nov  9 2020 Jaroslav Škarvada <jskarvad@redhat.com> - 3.6-1
+- New version
+  Resolves: rhbz#1895797
+
 * Wed Sep 30 2020 Jaroslav Škarvada <jskarvad@redhat.com> - 3.5-1
 - New version
   Resolves: rhbz#1883086
