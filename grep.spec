@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 3.6
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPLv3+
 URL: https://www.gnu.org/software/grep/
 
@@ -14,12 +14,20 @@ Source4: grepconf.sh
 Patch0: grep-3.5-man-fix-gs.patch
 # upstream ticket 39445
 Patch1: grep-3.5-help-align.patch
+# backported from upstream
+# it can be dropped for grep release newer than 3.6
+Patch2: grep-3.6-gnulib-c-stack-fix.patch
 
 BuildRequires: gcc
-BuildRequires: pcre-devel >= 3.9-10, texinfo, gettext
-BuildRequires: autoconf automake glibc-all-langpacks
+BuildRequires: pcre-devel >= 3.9-10
+BuildRequires: texinfo
+BuildRequires: gettext
+BuildRequires: autoconf
+BuildRequires: automake
+Buildrequires: glibc-all-langpacks
 BuildRequires: perl-FileHandle
 BuildRequires: make
+BuildRequires: libsigsegv-devel
 # https://fedorahosted.org/fpc/ticket/174
 Provides: bundled(gnulib)
 # for backward compatibility (rhbz#1540485)
@@ -35,9 +43,7 @@ prints the matching lines. GNU's grep utilities include grep, egrep and fgrep.
 GNU grep is needed by many scripts, so it shall be installed on every system.
 
 %prep
-%setup -q
-%patch0 -p1 -b .man-fix-gs
-%patch1 -p1 -b .help-align
+%autosetup -p1
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -79,6 +85,9 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Wed Jun 23 2021 Jaroslav Škarvada <jskarvad@redhat.com> - 3.6-3
+- Fixed stack overflow detection
+
 * Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.6-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
 
