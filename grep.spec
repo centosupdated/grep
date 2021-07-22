@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 3.6
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPLv3+
 URL: https://www.gnu.org/software/grep/
 
@@ -85,6 +85,9 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.6-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
 * Wed Jun 23 2021 Jaroslav Škarvada <jskarvad@redhat.com> - 3.6-3
 - Fixed stack overflow detection
 
