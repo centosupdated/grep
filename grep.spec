@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
-Version: 3.6
-Release: 4%{?dist}
+Version: 3.7
+Release: 1%{?dist}
 License: GPLv3+
 URL: https://www.gnu.org/software/grep/
 
@@ -10,13 +10,8 @@ Source1: colorgrep.sh
 Source2: colorgrep.csh
 Source3: GREP_COLORS
 Source4: grepconf.sh
-# upstream ticket 39444
-Patch0: grep-3.5-man-fix-gs.patch
 # upstream ticket 39445
-Patch1: grep-3.5-help-align.patch
-# backported from upstream
-# it can be dropped for grep release newer than 3.6
-Patch2: grep-3.6-gnulib-c-stack-fix.patch
+Patch0: grep-3.5-help-align.patch
 
 BuildRequires: gcc
 BuildRequires: pcre-devel >= 3.9-10
@@ -55,7 +50,10 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %global BUILD_FLAGS %{BUILD_FLAGS} -mlong-double-64
 %endif
 
-%configure --without-included-regex --disable-silent-rules \
+# Temporarily switch to the included regex until glibc bug is fixed:
+# https://sourceware.org/bugzilla/show_bug.cgi?id=11053
+#%%configure --without-included-regex --disable-silent-rules \
+%configure --disable-silent-rules \
   CPPFLAGS="-I%{_includedir}/pcre" CFLAGS="%{BUILD_FLAGS}"
 %make_build
 
@@ -85,6 +83,12 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Mon Aug 16 2021 Jaroslav Škarvada <jskarvad@redhat.com> - 3.7-1
+- New version
+  Resolves: rhbz#1993631
+- Temporarily switch to the included regex until glibc bug (glibc#11053)
+  is fixed
+
 * Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.6-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
 
