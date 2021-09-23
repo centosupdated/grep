@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
-Version: 3.6
-Release: 3%{?dist}
+Version: 3.7
+Release: 1.1%{?dist}
 License: GPLv3+
 URL: https://www.gnu.org/software/grep/
 
@@ -10,18 +10,21 @@ Source1: colorgrep.sh
 Source2: colorgrep.csh
 Source3: GREP_COLORS
 Source4: grepconf.sh
-# upstream ticket 39444
-Patch0: grep-3.5-man-fix-gs.patch
 # upstream ticket 39445
-Patch1: grep-3.5-help-align.patch
+Patch0: grep-3.5-help-align.patch
 
 BuildRequires: gcc
-BuildRequires: pcre-devel >= 3.9-10, texinfo, gettext
-BuildRequires: autoconf automake glibc-all-langpacks
+BuildRequires: pcre-devel >= 3.9-10
+BuildRequires: texinfo
+BuildRequires: gettext
+BuildRequires: autoconf
+BuildRequires: automake
+Buildrequires: glibc-all-langpacks
 %if 0%{?fedora} >= 33 || 0%{?rhel} >= 9
 BuildRequires: perl-FileHandle
 %endif
 BuildRequires: make
+BuildRequires: libsigsegv-devel
 # https://fedorahosted.org/fpc/ticket/174
 Provides: bundled(gnulib)
 # for backward compatibility (rhbz#1540485)
@@ -37,9 +40,7 @@ prints the matching lines. GNU's grep utilities include grep, egrep and fgrep.
 GNU grep is needed by many scripts, so it shall be installed on every system.
 
 %prep
-%setup -q
-%patch0 -p1 -b .man-fix-gs
-%patch1 -p1 -b .help-align
+%autosetup -p1
 
 %build
 %global BUILD_FLAGS $RPM_OPT_FLAGS
@@ -51,7 +52,10 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 %global BUILD_FLAGS %{BUILD_FLAGS} -mlong-double-64
 %endif
 
-%configure --without-included-regex --disable-silent-rules \
+# Temporarily switch to the included regex until glibc bug is fixed:
+# https://sourceware.org/bugzilla/show_bug.cgi?id=11053
+#%%configure --without-included-regex --disable-silent-rules \
+%configure --disable-silent-rules \
   CPPFLAGS="-I%{_includedir}/pcre" CFLAGS="%{BUILD_FLAGS}"
 %make_build
 
@@ -81,6 +85,21 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Thu Sep 23 2021 Davide Cavalca <dcavalca@centosproject.org> - 3.7-1.1
+- Update to 3.7 and rebuild for Hyperscale
+
+* Mon Aug 16 2021 Jaroslav Škarvada <jskarvad@redhat.com> - 3.7-1
+- New version
+  Resolves: rhbz#1993631
+- Temporarily switch to the included regex until glibc bug (glibc#11053)
+  is fixed
+
+* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.6-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
+* Wed Jun 23 2021 Jaroslav Škarvada <jskarvad@redhat.com> - 3.6-3
+- Fixed stack overflow detection
+
 * Wed Feb 17 2021 Davide Cavalca <dcavalca@fedoraproject.org> - 3.6-3
 - Gate perl-FileHandle dependency to f33 onwards
 
