@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 3.7
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPLv3+
 URL: https://www.gnu.org/software/grep/
 
@@ -83,6 +83,9 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.7-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
+
 * Fri Apr  8 2022 Davide Cavalca <dcavalca@fedoraproject.org> - 3.7-3
 - Gate perl-FileHandle dependency to f33 onwards
 
