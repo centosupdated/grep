@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
-Version: 3.7
-Release: 4%{?dist}
+Version: 3.8
+Release: 1%{?dist}
 License: GPLv3+
 URL: https://www.gnu.org/software/grep/
 
@@ -14,7 +14,7 @@ Source4: grepconf.sh
 Patch0: grep-3.5-help-align.patch
 
 BuildRequires: gcc
-BuildRequires: pcre-devel >= 3.9-10
+BuildRequires: pcre2-devel
 BuildRequires: texinfo
 BuildRequires: gettext
 BuildRequires: autoconf
@@ -83,6 +83,12 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Mon Sep  5 2022 Jaroslav Škarvada <jskarvad@redhat.com> - 3.8-1
+- New version
+  Resolves: rhbz#2123935
+- Switchd to pcre2
+  Resolves: rhbz#1755491
+
 * Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.7-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
 
