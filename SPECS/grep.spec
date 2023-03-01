@@ -1,7 +1,7 @@
 Summary: Pattern matching utilities
 Name: grep
 Version: 3.7
-Release: 1.1%{?dist}
+Release: 1.2%{?dist}
 License: GPLv3+
 URL: https://www.gnu.org/software/grep/
 
@@ -85,6 +85,9 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
+* Wed Mar 01 2023 Michel Alexandre Salim <salimma@centosproject.org> - 3.7-1.2
+- Rebuild to fix vendor tag
+
 * Thu Sep 23 2021 Davide Cavalca <dcavalca@centosproject.org> - 3.7-1.1
 - Update to 3.7 and rebuild for Hyperscale
 
