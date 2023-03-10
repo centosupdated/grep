@@ -1,7 +1,2 @@
-BUILD
-BUILDROOT
-RPMS
-SRPMS
-
-SOURCES/grep-3.6.tar.xz
-SOURCES/grep-3.7.tar.xz
+/grep-*.tar.xz
+/grep-3.9.tar.xz.sig

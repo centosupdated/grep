@@ -1,30 +1,32 @@
 Summary: Pattern matching utilities
 Name: grep
-Version: 3.7
-Release: 1.2%{?dist}
+Version: 3.9
+Release: 1%{?dist}
 License: GPLv3+
 URL: https://www.gnu.org/software/grep/
 
-Source: https://ftp.gnu.org/pub/gnu/grep/grep-%{version}.tar.xz
-Source1: colorgrep.sh
-Source2: colorgrep.csh
-Source3: GREP_COLORS
-Source4: grepconf.sh
+Source0: https://ftp.gnu.org/pub/gnu/%{name}/%{name}-%{version}.tar.xz
+Source1: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz.sig
+Source2: https://savannah.gnu.org/project/release-gpgkeys.php?group=grep&download=1'#/grep-keyring.gpg
+Source3: colorgrep.sh
+Source4: colorgrep.csh
+Source5: GREP_COLORS
+Source6: grepconf.sh
+
 # upstream ticket 39445
 Patch0: grep-3.5-help-align.patch
 
 BuildRequires: gcc
-BuildRequires: pcre-devel >= 3.9-10
+BuildRequires: pcre2-devel
 BuildRequires: texinfo
 BuildRequires: gettext
 BuildRequires: autoconf
 BuildRequires: automake
 Buildrequires: glibc-all-langpacks
-%if 0%{?fedora} >= 33 || 0%{?rhel} >= 9
-BuildRequires: perl-FileHandle
-%endif
+BuildRequires: perl(FileHandle)
 BuildRequires: make
 BuildRequires: libsigsegv-devel
+BuildRequires: gnupg2
 # https://fedorahosted.org/fpc/ticket/174
 Provides: bundled(gnulib)
 # for backward compatibility (rhbz#1540485)
@@ -40,6 +42,7 @@ prints the matching lines. GNU's grep utilities include grep, egrep and fgrep.
 GNU grep is needed by many scripts, so it shall be installed on every system.
 
 %prep
+%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1
 
 %build
@@ -64,9 +67,9 @@ GNU grep is needed by many scripts, so it shall be installed on every system.
 gzip $RPM_BUILD_ROOT%{_infodir}/grep*
 rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
-install -pm 644 %{SOURCE1} %{SOURCE2} $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
-install -pm 644 %{SOURCE3} $RPM_BUILD_ROOT%{_sysconfdir}
-install -Dpm 755 %{SOURCE4} $RPM_BUILD_ROOT%{_libexecdir}/grepconf.sh
+install -pm 644 %{SOURCE3} %{SOURCE4} $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
+install -pm 644 %{SOURCE5} $RPM_BUILD_ROOT%{_sysconfdir}
+install -Dpm 755 %{SOURCE6} $RPM_BUILD_ROOT%{_libexecdir}/grepconf.sh
 
 %find_lang %name
 
@@ -85,11 +88,31 @@ make check
 %{_libexecdir}/grepconf.sh
 
 %changelog
-* Wed Mar 01 2023 Michel Alexandre Salim <salimma@centosproject.org> - 3.7-1.2
-- Rebuild to fix vendor tag
+* Tue Mar  7 2023 Jaroslav Škarvada <jskarvad@redhat.com> - 3.9-1
+- New version
+  Resolves: rhbz#2175526
+- Added sources verification
 
-* Thu Sep 23 2021 Davide Cavalca <dcavalca@centosproject.org> - 3.7-1.1
-- Update to 3.7 and rebuild for Hyperscale
+* Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 3.8-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
+
+* Tue Jan  3 2023 Florian Weimer <fweimer@redhat.com> - 3.8-2
+- Fix C99 compatibility issue in the configure script
+
+* Mon Sep  5 2022 Jaroslav Škarvada <jskarvad@redhat.com> - 3.8-1
+- New version
+  Resolves: rhbz#2123935
+- Switchd to pcre2
+  Resolves: rhbz#1755491
+
+* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.7-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
+
+* Fri Apr  8 2022 Davide Cavalca <dcavalca@fedoraproject.org> - 3.7-3
+- Gate perl-FileHandle dependency to f33 onwards
+
+* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.7-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
 
 * Mon Aug 16 2021 Jaroslav Škarvada <jskarvad@redhat.com> - 3.7-1
 - New version
@@ -102,9 +125,6 @@ make check
 
 * Wed Jun 23 2021 Jaroslav Škarvada <jskarvad@redhat.com> - 3.6-3
 - Fixed stack overflow detection
-
-* Wed Feb 17 2021 Davide Cavalca <dcavalca@fedoraproject.org> - 3.6-3
-- Gate perl-FileHandle dependency to f33 onwards
 
 * Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.6-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
